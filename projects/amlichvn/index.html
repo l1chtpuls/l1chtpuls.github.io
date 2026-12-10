@@ -7,6 +7,15 @@
   <title>Âm Lịch Việt Nam</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="stylesheet" href="css/jquery.amlich.css">
+  <style>
+    .al-embed .al-header { display: none !important; }
+    .al-embed .al-app { padding-top: 12px; }
+  </style>
+  <script>
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+      document.documentElement.classList.add('al-embed');
+    }
+  </script>
 </head>
 
 <body class="al-body">
@@ -264,12 +273,13 @@
         themeBtn.textContent = theme === 'dark' ? '☀️ Sáng' : '🌙 Tối';
         try { localStorage.setItem('amlich-theme', theme); } catch (e) {}
       }
+      var isEmbed = new URLSearchParams(window.location.search).get('embed') === '1';
       var savedTheme = null;
       try { savedTheme = localStorage.getItem('amlich-theme'); } catch (e) {}
       if (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
         savedTheme = 'dark';
       }
-      applyTheme(savedTheme || 'light');
+      applyTheme(isEmbed ? 'dark' : (savedTheme || 'light'));
       themeBtn.addEventListener('click', function () {
         var cur = document.documentElement.getAttribute('data-theme');
         applyTheme(cur === 'dark' ? 'light' : 'dark');
