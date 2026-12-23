@@ -1,5 +1,5 @@
 // Theme sync with main site
-const THEME_KEY = "shylenien-theme";
+const THEME_KEY = "l1chtpuls-theme";
 const rootEl = document.documentElement;
 const savedTheme = localStorage.getItem(THEME_KEY);
 const initialTheme =
@@ -21,7 +21,7 @@ const I18N = {
     specShells: "Electrons per Shell",
     massPrefix: "Mass",
     blockSuffix: "-block",
-    footerNote: "IUPAC Standard Atomic Weights · Built by shylenien",
+    footerNote: "IUPAC Standard Atomic Weights · Built by l1chtpuls",
     categories: {
       "alkali-metal": "Alkali Metals",
       "alkaline-earth-metal": "Alkaline Earth Metals",
@@ -49,7 +49,7 @@ const I18N = {
     specShells: "Electron theo lớp",
     massPrefix: "NTK",
     blockSuffix: " (khối)",
-    footerNote: "Nguyên tử khối chuẩn IUPAC · Thiết kế bởi shylenien",
+    footerNote: "Nguyên tử khối chuẩn IUPAC · Thiết kế bởi l1chtpuls",
     categories: {
       "alkali-metal": "Kim loại kiềm",
       "alkaline-earth-metal": "Kim loại kiềm thổ",
@@ -295,7 +295,7 @@ const specGroupPeriod = document.getElementById("spec-group-period");
 const specState = document.getElementById("spec-state");
 const specShells = document.getElementById("spec-shells");
 
-let lang = localStorage.getItem("shylenien-lang") || "vi";
+let lang = localStorage.getItem("l1chtpuls-lang") || "vi";
 let activeCategory = null;
 let activeBlock = null;
 let activeState = null;
@@ -551,7 +551,7 @@ modalEl.addEventListener("click", (e) => {
 
 langToggle.addEventListener("click", () => {
   lang = lang === "vi" ? "en" : "vi";
-  localStorage.setItem("shylenien-lang", lang);
+  localStorage.setItem("l1chtpuls-lang", lang);
   applyLanguage();
 });
 

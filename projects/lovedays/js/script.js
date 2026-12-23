@@ -122,7 +122,7 @@ const LOVE_QUOTES_EN = [
   "Stay with me forever, my lovely girl 💌"
 ];
 
-let currentLang = localStorage.getItem("shylenien-lang") || "vi";
+let currentLang = localStorage.getItem("l1chtpuls-lang") || "vi";
 
 function getActiveQuotes() {
   return currentLang === "en" ? LOVE_QUOTES_EN : LOVE_QUOTES;
@@ -165,7 +165,7 @@ function initLanguageToggle() {
   if (!langBtn) return;
   langBtn.addEventListener("click", () => {
     currentLang = currentLang === "vi" ? "en" : "vi";
-    localStorage.setItem("shylenien-lang", currentLang);
+    localStorage.setItem("l1chtpuls-lang", currentLang);
     applyLoveLanguage();
     const quoteText = document.getElementById("quote-text");
     const quotes = getActiveQuotes();

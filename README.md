@@ -1,6 +1,6 @@
-# shylenien.github.io
+# l1chtpuls.github.io
 
-Personal blog, portfolio, and interactive web experiments by **Phạm Huy Hùng (`shylenien`)**, hosted on GitHub Pages at **https://shylenien.github.io/**.
+Personal blog, portfolio, and interactive web experiments by **Phạm Huy Hùng (`l1chtpuls`)**, hosted on GitHub Pages at **https://l1chtpuls.github.io/**.
 
 ## Features
 
@@ -62,5 +62,5 @@ npx serve .
 
 ## License
 
-- Root site and general projects: [MIT License](LICENSE) — Copyright © 2026 Shylenien.
+- Root site and general projects: [MIT License](LICENSE) — Copyright © 2026 l1chtpuls.
 - `projects/amlichvn/`: Licensed under [PolyForm Noncommercial 1.0.0](projects/amlichvn/LICENSE) (with AGPL-3.0-or-later option for original UI; see [projects/amlichvn/NOTICE](projects/amlichvn/NOTICE)).

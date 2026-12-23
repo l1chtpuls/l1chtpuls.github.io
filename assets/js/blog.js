@@ -129,7 +129,7 @@
           return;
         }
 
-        document.title = `${post.title} — shylenien`;
+        document.title = `${post.title} — l1chtpuls`;
         metaEl.textContent =
           post.date + (post.tags?.length ? ` · ${post.tags.map((t) => "#" + t).join(" ")}` : "");
 

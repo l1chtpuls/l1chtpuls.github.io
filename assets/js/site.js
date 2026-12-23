@@ -1,6 +1,6 @@
 (() => {
-  const THEME_KEY = "shylenien-theme";
-  const LANG_KEY = "shylenien-lang";
+  const THEME_KEY = "l1chtpuls-theme";
+  const LANG_KEY = "l1chtpuls-lang";
   const root = document.documentElement;
 
   const savedTheme = localStorage.getItem(THEME_KEY);
@@ -18,7 +18,7 @@
       "nav.blog": "Blog",
       "nav.projects": "Projects",
       "nav.about": "About",
-      "home.title": "Hi, I'm shylenien",
+      "home.title": "Hi, I'm l1chtpuls",
       "home.desc": "Personal blog, technical notes, and small interactive web experiments hosted on GitHub Pages.",
       "home.recent": "Recent Posts",
       "home.viewAll": "View all →",
@@ -55,7 +55,7 @@
       "404.projects": "Explore Projects",
       "404.hint": "Tip: click the Nf tile to cycle neon colors.",
       "about.title": "About Me",
-      "about.subtitle": "I'm Pham Huy Hung (shylenien) — I enjoy building lightweight web tools, interactive experiments, and sharing technical notes.",
+      "about.subtitle": "I'm Pham Huy Hung (l1chtpuls) — I enjoy building lightweight web tools, interactive experiments, and sharing technical notes.",
       "about.buildTitle": "What I Build",
       "about.buildDesc": "Practical, fast, zero-bloat web apps: from the Vietnamese Lunar Calendar (AmLichVN) and Periodic Table explorer to festive countdowns.",
       "about.stackTitle": "Approach & Stack",
@@ -68,7 +68,7 @@
       "nav.blog": "Blog",
       "nav.projects": "Dự án",
       "nav.about": "Giới thiệu",
-      "home.title": "Xin chào, mình là shylenien",
+      "home.title": "Xin chào, mình là l1chtpuls",
       "home.desc": "Blog cá nhân, ghi chú kỹ thuật và các dự án web tương tác nhỏ trên GitHub Pages.",
       "home.recent": "Bài viết mới",
       "home.viewAll": "Xem tất cả →",
@@ -105,7 +105,7 @@
       "404.projects": "Xem Dự án",
       "404.hint": "Mẹo: bấm vào ô Nf để đổi màu neon.",
       "about.title": "Giới thiệu",
-      "about.subtitle": "Mình là Phạm Huy Hùng (shylenien) — thích xây dựng các công cụ web gọn nhẹ, dự án tương tác và chia sẻ ghi chú kỹ thuật.",
+      "about.subtitle": "Mình là Phạm Huy Hùng (l1chtpuls) — thích xây dựng các công cụ web gọn nhẹ, dự án tương tác và chia sẻ ghi chú kỹ thuật.",
       "about.buildTitle": "Sản phẩm & Dự án",
       "about.buildDesc": "Những ứng dụng web thực tế, chạy nhanh và không cồng kềnh: từ Âm Lịch Việt Nam (AmLichVN), Bảng Tuần Hoàn đến các trang đếm ngược.",
       "about.stackTitle": "Phong cách & Công nghệ",
@@ -138,7 +138,7 @@
       <div class="container nav-inner">
         <a class="brand" href="${base}index.html">
           <img class="brand-logo" src="${base}assets/img/logo.svg" alt="" width="28" height="28" />
-          <span>shylenien</span>
+          <span>l1chtpuls</span>
         </a>
         <nav class="nav-links" aria-label="Main navigation">
           <a href="${base}index.html" data-i18n="nav.home" class="${section === "home" ? "active" : ""}">Home</a>
@@ -185,13 +185,13 @@
       <div class="container footer-inner">
         <div class="footer-brand">
           <img src="${base}assets/img/logo.svg" alt="" width="20" height="20" />
-          <span>&copy; ${year} <strong>shylenien</strong>. All rights reserved.</span>
+          <span>&copy; ${year} <strong>l1chtpuls</strong>. All rights reserved.</span>
         </div>
         <div class="footer-links">
           <a href="${base}blog/index.html" data-i18n="nav.blog">Blog</a>
           <a href="${base}projects/index.html" data-i18n="nav.projects">Projects</a>
           <a href="${base}about/index.html" data-i18n="nav.about">About</a>
-          <a href="https://github.com/shylenien" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/l1chtpuls" target="_blank" rel="noopener noreferrer">GitHub</a>
           <span class="footer-badge">GitHub Pages</span>
         </div>
       </div>

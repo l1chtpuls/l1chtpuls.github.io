@@ -7,7 +7,7 @@ Interactive love-day counter with day/night romantic canvas effects, milestone c
 - **Live Love Counter:** Real-time days, hours, minutes, and seconds since the anniversary date.
 - **Milestone Countdowns:** Tracks upcoming anniversary, birthday, and round-day milestones (100, 365, 500, 1000, 1500…).
 - **Day & Romantic Night Modes:** Animated floating hearts by day and starry/shooting-star canvas by night.
-- **Bilingual (`VI` / `EN`):** Synced with `localStorage` (`shylenien-lang`).
+- **Bilingual (`VI` / `EN`):** Synced with `localStorage` (`l1chtpuls-lang`).
 - **Music Player:** Built-in playlist with timeline progress bar and audio visualizer.
 
 ## Project Structure
@@ -37,4 +37,4 @@ Edit `CONFIG`, `PLAYLIST`, and `LOVE_QUOTES` at the top of `js/script.js`.
 
 ## License
 
-Licensed under the [MIT License](../../LICENSE) — Copyright © 2026 shylenien.
+Licensed under the [MIT License](../../LICENSE) — Copyright © 2026 l1chtpuls.
