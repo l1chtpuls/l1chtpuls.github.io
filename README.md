@@ -25,7 +25,8 @@ Personal blog, portfolio, and interactive web experiments by **Phạm Huy Hùng 
 │   ├── periodic-table/         # Periodic Table of Chemical Elements (VI/EN, Dark/Light)
 │   ├── lunar-new-year/         # Lunar New Year Countdown with Sakura & Fireworks
 │   ├── new-year/               # New Year Countdown with Fireworks over Hanoi
-│   └── amlichvn/               # Âm Lịch Việt Nam (Vietnamese Lunar Calendar)
+│   ├── amlichvn/               # Âm Lịch Việt Nam (Vietnamese Lunar Calendar)
+│   └── lovedays/               # Love Days counter (VI/EN, day/night canvas, music)
 ├── assets/
 │   ├── css/site.css            # Shared styles (main site, About, 404)
 │   ├── js/site.js              # Shared header, footer, theme, i18n, 404 tile

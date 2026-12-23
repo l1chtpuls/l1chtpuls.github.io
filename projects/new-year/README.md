@@ -19,13 +19,7 @@ An interactive New Year countdown web app with a fireworks display over Hanoi by
 ## Project Structure
 
 ```text
-.
-├── .github/
-│   ├── codeql/codeql-config.yml
-│   ├── workflows/
-│   │   ├── ci.yml
-│   │   └── codeql.yml
-│   └── dependabot.yml
+projects/new-year/
 ├── assets/
 │   ├── audio/happy_new_year.mp3
 │   ├── icons/
@@ -37,7 +31,6 @@ An interactive New Year countdown web app with a fireworks display over Hanoi by
 │   ├── app.js
 │   └── fireworks.js
 ├── index.html
-├── LICENSE
 └── README.md
 ```
 

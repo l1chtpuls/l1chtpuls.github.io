@@ -1,6 +1,24 @@
 (() => {
   const base = document.body.dataset.base || "./";
 
+  const escapeHtml = (value) =>
+    String(value ?? "").replace(/[&<>"']/g, (ch) => {
+      switch (ch) {
+        case "&":
+          return "&amp;";
+        case "<":
+          return "&lt;";
+        case ">":
+          return "&gt;";
+        case '"':
+          return "&quot;";
+        case "'":
+          return "&#39;";
+        default:
+          return ch;
+      }
+    });
+
   // 1. Home page recent posts
   const recentList = document.getElementById("recent-posts");
   if (recentList) {
@@ -21,9 +39,9 @@
           .map(
             (p) => `
             <li class="post-item">
-              <a class="post-item-title" href="${base}blog/post.html?p=${encodeURIComponent(p.slug)}">${p.title}</a>
-              <div class="meta">${p.date}</div>
-              ${p.summary ? `<p class="card-desc" style="margin-top: 6px;">${p.summary}</p>` : ""}
+              <a class="post-item-title" href="${base}blog/post.html?p=${encodeURIComponent(p.slug)}">${escapeHtml(p.title)}</a>
+              <div class="meta">${escapeHtml(p.date)}</div>
+              ${p.summary ? `<p class="card-desc" style="margin-top: 6px;">${escapeHtml(p.summary)}</p>` : ""}
             </li>`
           )
           .join("");
@@ -62,12 +80,12 @@
         .map(
           (p) => `
           <li class="post-item">
-            <a class="post-item-title" href="./post.html?p=${encodeURIComponent(p.slug)}">${p.title}</a>
-            <div class="meta">${p.date}</div>
-            ${p.summary ? `<p class="card-desc" style="margin-top: 6px;">${p.summary}</p>` : ""}
+            <a class="post-item-title" href="./post.html?p=${encodeURIComponent(p.slug)}">${escapeHtml(p.title)}</a>
+            <div class="meta">${escapeHtml(p.date)}</div>
+            ${p.summary ? `<p class="card-desc" style="margin-top: 6px;">${escapeHtml(p.summary)}</p>` : ""}
             ${
               p.tags && p.tags.length
-                ? `<div class="tags">${p.tags.map((t) => `<span class="tag">#${t}</span>`).join("")}</div>`
+                ? `<div class="tags">${p.tags.map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join("")}</div>`
                 : ""
             }
           </li>`
@@ -137,7 +155,7 @@
         if (!mdRes.ok) throw new Error("Failed to load markdown file");
         const md = await mdRes.text();
 
-        contentEl.innerHTML = window.marked ? window.marked.parse(md) : `<pre>${md}</pre>`;
+        contentEl.innerHTML = window.marked ? window.marked.parse(md) : `<pre>${escapeHtml(md)}</pre>`;
       } catch {
         contentEl.innerHTML =
           '<p class="empty-state">Unable to load this post (serve via HTTP or GitHub Pages).</p>';

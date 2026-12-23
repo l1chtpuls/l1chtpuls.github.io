@@ -2,9 +2,7 @@
 
 A lightweight, responsive Lunar New Year countdown web app featuring falling sakura petals, interactive fireworks, festive audio, and automatic Vietnamese Lunar New Year date detection (2027–2037).
 
-[![CodeQL](https://github.com/l1chtpuls/lny-countdown/actions/workflows/codeql.yml/badge.svg)](https://github.com/l1chtpuls/lny-countdown/actions/workflows/codeql.yml)
-[![Deploy to GitHub Pages](https://github.com/l1chtpuls/lny-countdown/actions/workflows/pages.yml/badge.svg)](https://github.com/l1chtpuls/lny-countdown/actions/workflows/pages.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-pink.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-pink.svg)](../../LICENSE)
 
 ## ✨ Features
 
@@ -20,11 +18,7 @@ A lightweight, responsive Lunar New Year countdown web app featuring falling sak
 ## 📁 Project Structure
 
 ```text
-├── .github/
-│   ├── dependabot.yml        # Weekly grouped GitHub Actions updates
-│   └── workflows/
-│       ├── codeql.yml        # CodeQL security scanning
-│       └── pages.yml         # GitHub Pages auto-deployment
+projects/lunar-new-year/
 ├── assets/
 │   ├── audio/
 │   │   ├── bum.mp3
@@ -43,7 +37,7 @@ A lightweight, responsive Lunar New Year countdown web app featuring falling sak
 │   ├── app.js                # Fireworks canvas engine
 │   └── main.js               # Countdown logic & UI controls
 ├── index.html
-└── LICENSE
+└── README.md
 ```
 
 ## 🚀 Run Locally
