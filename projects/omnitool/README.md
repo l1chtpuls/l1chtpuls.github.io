@@ -93,7 +93,7 @@ Thư mục sản phẩm xuất ra tại `dist/`.
 ## 📚 Tài Liệu Kỹ Thuật (`docs/`)
 
 - [Kiến trúc & Hướng dẫn thêm công cụ mới](docs/architecture.md)
-- [Ghi chú kỹ thuật Keyboard Tester (Fn, Dell M4800, TKL)](docs/keyboard-notes.md)
+- [Ghi chú kỹ thuật Keyboard Tester (Fn, Desktop & Laptop, TKL)](docs/keyboard-notes.md)
 - [Hướng dẫn triển khai GitHub Pages](docs/deployment.md)
 
 ---

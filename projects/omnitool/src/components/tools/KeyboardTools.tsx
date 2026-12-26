@@ -93,7 +93,7 @@ const MAIN_ROWS: KeyDef[][] = [
     { code: 'Slash', label: '/ ?' },
     { code: 'ShiftRight', label: '⇧ Shift', width: 'w-24' },
   ],
-  // Row 5: Bottom (Có phím Fn chuẩn cho các dòng Laptop Dell Precision, ThinkPad, Asus, HP)
+  // Row 5: Bottom (Standard modifier row with Fn for laptops & desktops)
   [
     { code: 'ControlLeft', label: 'Ctrl', width: 'w-12' },
     { code: 'Fn', label: 'Fn', subLabel: 'Laptop', width: 'w-11' },
@@ -137,7 +137,7 @@ const NAV_ROWS: KeyDef[][] = [
   ]
 ];
 
-// NUMPAD CLUSTER (HỖ TRỢ ĐẦY ĐỦ CỤM NÚT BACK / PLAY-PAUSE / NEXT TRÊN DELL PRECISION M4800)
+// NUMPAD CLUSTER (Full Numpad + universal Media controls)
 const NUMPAD_ROWS: KeyDef[][] = [
   // Row 0: Hàng nút điều khiển đa phương tiện
   [
@@ -193,7 +193,7 @@ const EXTRA_MEDIA_KEYS: KeyDef[] = [
   { code: 'Sleep', label: '💤', subLabel: 'Sleep', width: 'w-12' }
 ];
 
-// Helper: Normalize key codes across OS & Browsers (Windows Snip, Dell Fn combos, PrintScreen)
+// Helper: Normalize key codes across OS & Browsers (Windows, macOS, Linux, Fn combos, PrintScreen)
 const normalizeKeyCode = (e: KeyboardEvent): string => {
   let code = e.code;
   const key = e.key;
@@ -213,7 +213,7 @@ const normalizeKeyCode = (e: KeyboardEvent): string => {
   if (code === 'ScrollLock' || key === 'ScrollLock') return 'ScrollLock';
   if (code === 'Pause' || key === 'Pause' || key === 'Break') return 'Pause';
 
-  // Dell M4800 & Laptop Media keys
+  // Universal Laptop & Desktop Media keys
   if (
     code === 'MediaTrackPrevious' ||
     key === 'MediaTrackPrevious' ||
@@ -280,24 +280,24 @@ const normalizeKeyCode = (e: KeyboardEvent): string => {
 const getDisplayKeyLabel = (e: KeyboardEvent, code: string): string => {
   if (code === 'PrintScreen') {
     if (e.altKey) {
-      return 'SysRq / Active Window Snapshot [PrintScreen] (Chụp cửa sổ hiện tại: Fn+Home trên Dell hoặc Alt+PrtSc)';
+      return 'SysRq / Active Window Snapshot [PrintScreen] (Alt+PrtSc)';
     }
-    return 'Print Screen / SysRq [PrintScreen] (Chụp màn hình: Fn+End [PrtSc] hoặc Fn+Home [SysRq] trên Dell)';
+    return 'Print Screen / SysRq [PrintScreen]';
   }
   if (code === 'Pause') {
-    return 'Pause / Break [Pause] (Fn+Insert trên Dell)';
+    return 'Pause / Break [Pause]';
   }
   if (code === 'ScrollLock') {
-    return 'Scroll Lock [ScrollLock] (Fn+F12)';
+    return 'Scroll Lock [ScrollLock]';
   }
   if (code === 'MediaTrackPrevious') {
-    return '⏮ Back / Previous Track [MediaTrackPrevious] (Nút cạnh Pause/Play Dell M4800)';
+    return '⏮ Back / Previous Track [MediaTrackPrevious]';
   }
   if (code === 'MediaPlayPause') {
-    return '⏯ Play / Pause [MediaPlayPause] (Nút ở giữa trên Dell M4800)';
+    return '⏯ Play / Pause [MediaPlayPause]';
   }
   if (code === 'MediaTrackNext') {
-    return '⏭ Next Track [MediaTrackNext] (Nút cạnh Pause/Play Dell M4800)';
+    return '⏭ Next Track [MediaTrackNext]';
   }
   if (code === 'MediaStop') {
     return '⏹ Stop [MediaStop]';
@@ -371,7 +371,7 @@ export const KeyboardTesterTool: React.FC = () => {
       setActiveKeys(prev => {
         const next = new Set(prev);
         next.add(code);
-        // On Dell laptops, PrintScreen / SysRq is triggered via Fn+End or Fn+Home
+        // On many laptops, PrintScreen / SysRq is triggered via Fn combinations
         if (code === 'PrintScreen') {
           next.add('End');
           next.add('Home');
@@ -395,7 +395,7 @@ export const KeyboardTesterTool: React.FC = () => {
     const handleUp = (e: KeyboardEvent) => {
       const code = normalizeKeyCode(e);
 
-      // CRITICAL FOR WINDOWS & PRINTSCREEN / DELL FN+END & FN+HOME (SysRq):
+      // Universal handling for PrintScreen / SysRq on Windows & laptops:
       // Windows intercepts PrintScreen at OS level and often ONLY sends `keyup`!
       // Therefore we must ensure `pressedHistory` is updated on keyup as well.
       setPressedHistory(prev => {
@@ -641,24 +641,24 @@ export const KeyboardTesterTool: React.FC = () => {
         </div>
       </div>
 
-      {/* Guide Note for Laptop users */}
+      {/* Guide Note for Desktop & Laptop users */}
       <div className="om-card p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-300 space-y-2">
         <div className="flex items-center gap-2 font-bold text-emerald-400 text-sm">
           <Sparkles className="w-4 h-4" />
-          <span>Hỗ trợ toàn diện phím Laptop (Dell Precision M4800, ThinkPad, Asus, HP):</span>
+          <span>Hỗ trợ toàn diện bàn phím Laptop &amp; Desktop (Windows, macOS, Linux):</span>
         </div>
         <ul className="list-disc list-inside space-y-1 text-slate-400 leading-relaxed text-[11px] sm:text-xs">
           <li>
-            <strong className="text-white">Cụm nút đa phương tiện trên Dell Precision M4800:</strong> Đã cập nhật đầy đủ hàng 4 nút trên đầu Numpad: <code>⏮ Back</code>, <code>⏯ Play/Pause</code> (ở giữa), <code>⏭ Next</code>, và <code>⏹ Stop</code>.
+            <strong className="text-white">Đầy đủ bố cục phổ biến:</strong> Hỗ trợ <code>Full 100%</code>, <code>TKL / 80%</code>, <code>Numpad</code>, các phím chức năng <code>F1–F12</code>, điều hướng và cụm đa phương tiện (<code>⏮ Back</code>, <code>⏯ Play/Pause</code>, <code>⏭ Next</code>, <code>⏹ Stop</code>, Âm lượng).
           </li>
           <li>
-            <strong className="text-white">Tại sao Fn + Home (SysRq) và Fn + End (PrtSc) đều ra chụp màn hình?</strong> Trong kiến trúc PC/IBM và hệ điều hành Windows, <code>Print Screen</code> và <code>SysRq (System Request)</code> dùng chung một mã phím ảo là <code>VK_SNAPSHOT (0x2C)</code>. Trên máy Dell Precision M4800, <code>Fn + End</code> là PrtSc (chụp toàn màn hình), còn <code>Fn + Home</code> là SysRq (chụp cửa sổ hiện tại). Do đó Windows đều hiểu cả hai tổ hợp này là lệnh Snapshot (Chụp màn hình).
+            <strong className="text-white">Tương thích tổ hợp PrintScreen / SysRq:</strong> Trong kiến trúc PC/Windows, <code>Print Screen</code> và <code>SysRq</code> dùng chung mã phím ảo <code>VK_SNAPSHOT (0x2C)</code>; mọi phím chụp màn hình trên bàn phím rời lẫn tổ hợp <code>Fn</code> trên laptop đều được nhận diện.
           </li>
           <li>
-            <strong className="text-white">Các phím tổ hợp Fn khác trên Dell:</strong> <code>Fn + Insert</code> (Pause/Break), <code>Fn + F12</code> (Scroll Lock), <code>Fn + F1..F12</code> (Ngủ, Wifi, Độ sáng, Âm lượng) đều được nhận diện trực tiếp.
+            <strong className="text-white">Lưu ý phím Fn &amp; hệ điều hành:</strong> Trên đa số laptop, phím <code>Fn</code> được xử lý trực tiếp ở tầng phần cứng nên trình duyệt chỉ nhận được phím kết quả (âm lượng, độ sáng, <code>Pause</code>, <code>ScrollLock</code>, <code>PrintScreen</code>…).
           </li>
           <li>
-            <strong className="text-white">Click chuột để test:</strong> Bạn cũng có thể click trực tiếp bằng chuột vào bất kỳ phím nào trên màn hình để kiểm tra âm thanh phản hồi và trạng thái hoạt động.
+            <strong className="text-white">Click chuột để test:</strong> Bạn cũng có thể bấm trực tiếp vào từng phím ảo trên màn hình để kiểm tra phản hồi âm thanh và trạng thái hoạt động.
           </li>
         </ul>
       </div>
