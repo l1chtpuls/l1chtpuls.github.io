@@ -1,9 +1,9 @@
 :root[data-theme="light"] {
   --color-white: #2c1420;
-  --color-glass: rgba(255, 248, 250, 0.72);
-  --color-glass-strong: rgba(255, 255, 255, 0.88);
+  --color-glass: rgba(255, 248, 250, 0.78);
+  --color-glass-strong: rgba(255, 255, 255, 0.92);
   --color-border: rgba(157, 23, 77, 0.22);
-  --color-shadow: 0 8px 32px rgba(131, 24, 67, 0.16);
+  --color-shadow: 0 12px 36px rgba(131, 24, 67, 0.16);
   --color-accent: #be123c;
 }
 
@@ -13,6 +13,12 @@
     rgba(255, 241, 245, 0.62) 0%,
     rgba(252, 231, 243, 0.78) 100%
   );
+  transition: background 0.28s ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 :root[data-theme="light"] .heading h3,

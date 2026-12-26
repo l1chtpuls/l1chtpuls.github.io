@@ -105,7 +105,13 @@ body {
   max-width: 680px;
   display: flex;
   justify-content: flex-end;
+  gap: 8px;
   margin-bottom: 6px;
+}
+
+:focus-visible {
+  outline: 2px solid #f472b6;
+  outline-offset: 2px;
 }
 
 .theme-toggle-btn {

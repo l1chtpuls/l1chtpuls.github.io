@@ -1,9 +1,14 @@
 :root[data-theme="light"] {
     --txt-color: #0f172a;
     --bg-fallback: #e0f2fe;
-    --timer-box-bg: rgba(255, 255, 255, 0.82);
+    --timer-box-bg: rgba(255, 255, 255, 0.86);
     --timer-box-txt-bg: rgba(37, 99, 235, 0.14);
     --timer-border: rgba(15, 23, 42, 0.15);
+}
+
+:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
 }
 
 :root[data-theme="light"] .fireworks-container::before {
@@ -13,6 +18,7 @@
         rgba(224, 242, 254, 0.58) 50%,
         rgba(241, 245, 249, 0.78) 100%
     );
+    transition: background 0.28s ease;
 }
 
 :root[data-theme="light"] .control-btn {
