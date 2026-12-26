@@ -25,7 +25,7 @@ export const CategoryPage: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Category Header */}
-      <div className="p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-slate-900/80 to-[#0c1424] border border-slate-800 relative overflow-hidden">
+      <div className="om-hero p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-slate-900/80 to-[#0c1424] border border-slate-800">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_90%_20%,rgba(16,185,129,0.12),transparent)] pointer-events-none" />
         <Link to="/" className="relative inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-emerald-400 mb-4 transition-colors">
           <ArrowLeft className="w-3.5 h-3.5" />
@@ -55,7 +55,7 @@ export const CategoryPage: React.FC = () => {
           <Link
             key={tool.id}
             to={`/${tool.category}/${tool.slug}`}
-            className="group flex flex-col justify-between p-5 rounded-2xl bg-[#0f172a]/60 hover:bg-[#131d35] border border-slate-800 hover:border-emerald-500/40 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/5"
+            className="om-card group flex flex-col justify-between p-5 rounded-2xl bg-[#0f172a]/60 hover:bg-[#131d35] border border-slate-800 hover:border-emerald-500/40 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/5"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">

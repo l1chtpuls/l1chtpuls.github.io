@@ -14,7 +14,7 @@ export const HomePage: React.FC = () => {
   return (
     <div className="space-y-12">
       {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#111827] via-[#0d1322] to-[#090d16] border border-slate-800/80 p-8 sm:p-12 text-center">
+      <section className="om-hero rounded-3xl bg-gradient-to-b from-[#111827] via-[#0d1322] to-[#090d16] border border-slate-800/80 p-8 sm:p-12 text-center">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(16,185,129,0.15),rgba(255,255,255,0))] pointer-events-none" />
         
         <div className="relative z-10 max-w-3xl mx-auto space-y-5">
@@ -96,7 +96,7 @@ export const HomePage: React.FC = () => {
             <Link
               key={tool.id}
               to={`/${tool.category}/${tool.slug}`}
-              className="group relative flex flex-col justify-between p-5 rounded-2xl bg-[#0f172a]/60 hover:bg-[#131d35] border border-slate-800 hover:border-emerald-500/40 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/5"
+              className="om-card group flex flex-col justify-between p-5 rounded-2xl bg-[#0f172a]/60 hover:bg-[#131d35] border border-slate-800 hover:border-emerald-500/40 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/5"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -140,7 +140,7 @@ export const HomePage: React.FC = () => {
               <Link
                 key={cat.id}
                 to={`/${cat.id}`}
-                className="p-5 rounded-2xl bg-gradient-to-br from-slate-900/90 to-slate-900/40 border border-slate-800 hover:border-emerald-500/40 hover:bg-slate-800/60 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/5 transition-all duration-200 group flex flex-col justify-between"
+                className="om-card p-5 rounded-2xl bg-gradient-to-br from-slate-900/90 to-slate-900/40 border border-slate-800 hover:border-emerald-500/40 hover:bg-slate-800/60 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/5 transition-all duration-200 group flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
