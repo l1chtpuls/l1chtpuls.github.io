@@ -130,6 +130,26 @@ html:not(.dark) .bg-indigo-600.text-white,
 html:not(.dark) .bg-cyan-600.text-white {
   color: #ffffff !important;
 }
+/* Tinted -950 status backgrounds (Keyboard tested keys, Mouse active states) */
+html:not(.dark) [class*="bg-emerald-950"] {
+  background-color: #d1fae5 !important;
+  border-color: #34d399 !important;
+}
+html:not(.dark) [class*="bg-red-950"] {
+  background-color: #fee2e2 !important;
+  border-color: #f87171 !important;
+}
+html:not(.dark) [class*="bg-amber-950"] {
+  background-color: #fef3c7 !important;
+  border-color: #fbbf24 !important;
+}
+html:not(.dark) [class*="bg-blue-950"] {
+  background-color: #dbeafe !important;
+  border-color: #60a5fa !important;
+}
+html:not(.dark) .text-red-400 {
+  color: #b91c1c !important;
+}
 html:not(.dark) input::placeholder,
 html:not(.dark) textarea::placeholder {
   color: #64748b !important;

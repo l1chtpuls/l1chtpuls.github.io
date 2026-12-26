@@ -114,6 +114,7 @@ export const MicrophoneTool: React.FC = () => {
 // 2. AUDIO SPECTRUM ANALYZER
 export const SpectrumTool: React.FC = () => {
   const [isActive, setIsActive] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -122,9 +123,10 @@ export const SpectrumTool: React.FC = () => {
   const startSpectrum = async () => {
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        alert('Trình duyệt hoặc môi trường hiện tại không hỗ trợ truy cập microphone.');
+        setErrorMsg('Trình duyệt hoặc môi trường hiện tại không hỗ trợ truy cập microphone.');
         return;
       }
+      setErrorMsg(null);
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
 
@@ -164,8 +166,8 @@ export const SpectrumTool: React.FC = () => {
 
       setIsActive(true);
       draw();
-    } catch (e) {
-      alert('Vui lòng cấp quyền Microphone để phân tích phổ âm thanh.');
+    } catch {
+      setErrorMsg('Vui lòng cấp quyền Microphone để phân tích phổ âm thanh.');
     }
   };
 
@@ -193,6 +195,12 @@ export const SpectrumTool: React.FC = () => {
           {isActive ? 'Dừng phân tích' : 'Bật phân tích FFT'}
         </button>
       </div>
+
+      {errorMsg && (
+        <div role="alert" className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-400">
+          {errorMsg}
+        </div>
+      )}
 
       <div className="rounded-2xl border border-slate-800 overflow-hidden bg-[#090e1a]">
         <canvas ref={canvasRef} width={800} height={260} className="w-full h-64 block" />
