@@ -101,9 +101,13 @@ body {
 
 .title-wrap h1 {
   margin: 0;
-  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  background: linear-gradient(120deg, var(--text) 20%, var(--accent) 70%, #3aefb6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .title-wrap p {
@@ -254,7 +258,12 @@ body {
 /* Table Grid */
 .table-scroll {
   overflow-x: auto;
-  padding: 4px 2px 12px;
+  padding: 14px 12px 16px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 34px -22px color-mix(in srgb, var(--accent) 32%, transparent);
 }
 
 .periodic-table {
@@ -333,15 +342,16 @@ body {
   text-align: center;
   font-family: inherit;
   z-index: 1;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, currentColor 18%, transparent);
 }
 
 .element:hover,
 .element:focus-visible {
-  z-index: 6;
-  transform: translateY(-2px) scale(1.18);
+  z-index: 12;
+  transform: translateY(-2px) scale(1.16);
   border-color: currentColor;
-  background: color-mix(in srgb, currentColor 16%, var(--surface));
-  box-shadow: 0 8px 22px color-mix(in srgb, currentColor 28%, rgba(0, 0, 0, 0.35));
+  background: color-mix(in srgb, currentColor 18%, var(--surface));
+  box-shadow: 0 12px 26px -8px color-mix(in srgb, currentColor 52%, transparent);
   outline: 2px solid var(--text);
   outline-offset: 2px;
 }
@@ -503,9 +513,21 @@ body {
   width: min(94vw, 680px);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 18px 20px 22px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  border-radius: 20px;
+  padding: 20px 22px 24px;
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: modal-pop 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 .modal-top {
@@ -540,6 +562,8 @@ body {
 .nav-arrow:hover,
 .modal-close:hover {
   border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface-2));
+  transform: translateY(-1px);
 }
 
 .modal-pos {
