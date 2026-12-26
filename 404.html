@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>404 — NotFoundium | l1chtpuls</title>
+  <meta name="description" content="Page not found — Element 404 NotFoundium on l1chtpuls.github.io." />
   <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg" />
   <link rel="stylesheet" href="/assets/css/site.css" />
 </head>
@@ -11,7 +12,9 @@
   <header id="site-header"></header>
 
   <main class="container">
-    <section class="not-found" aria-labelledby="nf-title">
+    <section class="not-found nf-card" aria-labelledby="nf-title">
+      <span class="hero-badge" data-i18n="404.badge">● Error 404 &middot; Missing Route</span>
+
       <div id="atom-stage" class="atom-stage">
         <div class="orbit" aria-hidden="true"><span class="orbit-dot"></span></div>
         <div class="orbit orbit--inner" aria-hidden="true"><span class="orbit-dot"></span></div>
@@ -23,7 +26,7 @@
         </button>
       </div>
 
-      <h1 id="nf-title" data-i18n="404.title">This page decayed before you arrived</h1>
+      <h1 id="nf-title" class="nf-heading" data-i18n="404.title">This page decayed before you arrived</h1>
       <p data-i18n="404.desc">The URL you requested doesn't exist, was moved, or never existed in this universe.</p>
 
       <div class="path-pill">
@@ -35,6 +38,15 @@
         <a class="btn btn--primary" href="/index.html" data-i18n="404.home">&larr; Back to Home</a>
         <a class="btn" href="/blog/index.html" data-i18n="404.blog">Read Blog</a>
         <a class="btn" href="/projects/index.html" data-i18n="404.projects">Explore Projects</a>
+      </div>
+
+      <div class="nf-quick" aria-label="Quick links to popular apps">
+        <span class="nf-quick-label" data-i18n="404.quickLabel">Or jump straight to:</span>
+        <div class="nf-quick-links">
+          <a class="skill-chip" href="/projects/omnitool/index.html">🧰 OmniTool</a>
+          <a class="skill-chip" href="/projects/amlichvn/index.html">📅 AmLichVN</a>
+          <a class="skill-chip" href="/projects/periodic-table/index.html">⚛️ Periodic Table</a>
+        </div>
       </div>
 
       <span class="hint" data-i18n="404.hint">Tip: click the Nf tile to cycle neon colors.</span>
