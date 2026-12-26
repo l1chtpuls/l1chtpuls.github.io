@@ -345,7 +345,8 @@ main.container {
   opacity: 1;
 }
 
-.hero--home {
+.hero--home,
+.hero--page {
   position: relative;
   overflow: hidden;
   padding: 36px 28px 28px;
@@ -357,8 +358,51 @@ main.container {
     radial-gradient(circle at 85% 88%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 44%),
     radial-gradient(color-mix(in srgb, var(--border) 85%, transparent) 1px, transparent 1px);
   background-size: auto, auto, 22px 22px;
-  margin-bottom: 40px;
+  margin-bottom: 32px;
   box-shadow: 0 14px 40px -24px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.hero--home {
+  margin-bottom: 40px;
+}
+
+.hero--page {
+  padding: 30px 28px 26px;
+}
+
+.filter-card {
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px -6px rgba(0, 0, 0, 0.2);
+}
+
+.post-top-nav {
+  margin-bottom: 18px;
+}
+
+.prose-card {
+  padding: 28px 28px 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px -22px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.post-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  font-size: 0.78rem;
+  margin-bottom: 8px;
+}
+
+.post-meta-pill:empty {
+  display: none;
 }
 
 .hero-badge {
