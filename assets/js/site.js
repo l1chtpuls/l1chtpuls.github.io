@@ -185,7 +185,7 @@
       <div class="container footer-inner">
         <div class="footer-brand">
           <img src="${base}assets/img/logo.svg" alt="" width="20" height="20" />
-          <span>&copy; ${year} <strong>l1chtpuls</strong>. All rights reserved.</span>
+          <span>&copy; ${year} <a href="https://github.com/l1chtpuls" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:700;">l1chtpuls</a>. All rights reserved.</span>
         </div>
         <div class="footer-links">
           <a href="${base}blog/index.html" data-i18n="nav.blog">Blog</a>

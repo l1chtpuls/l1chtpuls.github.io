@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
               <BrandLogo className="w-4 h-4" />
             </div>
             <span className="font-bold text-white text-base">Omni Tool</span>
-            <span className="text-[10px] text-slate-500 font-medium">by l1chtpuls</span>
+            <a href="https://github.com/l1chtpuls" target="_blank" rel="noopener noreferrer" className="text-[10px] text-slate-500 hover:text-emerald-400 font-medium transition-colors">by l1chtpuls</a>
           </div>
           <p className="text-xs text-slate-400 leading-relaxed">
             Nền tảng kiểm tra phần cứng thiết bị và bộ tiện ích trực tuyến 50 công cụ mạnh mẽ, nhanh chóng, bảo mật tuyệt đối 100% tại trình duyệt.
@@ -71,7 +71,7 @@ export const Footer: React.FC = () => {
             Xây dựng với chuẩn Web APIs hiện đại: Web Audio API, Canvas 2D, WebGL. Hoạt động trên mọi thiết bị: PC, Laptop, Máy tính bảng, Điện thoại.
           </p>
           <div className="pt-2 text-xs text-slate-400">
-            © {copyrightYear} <strong className="text-slate-200">Omni Tool</strong> by <span className="text-emerald-400 font-semibold">l1chtpuls</span> · Mã nguồn mở &amp; Miễn phí
+            © {copyrightYear} <strong className="text-slate-200">Omni Tool</strong> by <a href="https://github.com/l1chtpuls" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:underline font-semibold">l1chtpuls</a> · Mã nguồn mở &amp; Miễn phí
           </div>
         </div>
       </div>
