@@ -36,7 +36,7 @@ html:not(.dark) body {
   color: #0f172a !important;
 }
 html:not(.dark) header {
-  background-color: rgba(248, 250, 252, 0.9) !important;
+  background-color: rgba(255, 255, 255, 0.92) !important;
   border-color: #e2e8f0 !important;
 }
 html:not(.dark) footer {
@@ -44,31 +44,42 @@ html:not(.dark) footer {
   border-color: #e2e8f0 !important;
   color: #475569 !important;
 }
-html:not(.dark) .bg-\[\#090d16\],
-html:not(.dark) .bg-\[\#0a0f1d\],
-html:not(.dark) .bg-\[\#060911\] {
+/* Outer page & section backgrounds */
+html:not(.dark) [class*="bg-[#0"],
+html:not(.dark) [class*="bg-slate-950"] {
   background-color: #f8fafc !important;
 }
+/* Cards, surfaces, inputs */
+html:not(.dark) [class*="bg-slate-900"],
 html:not(.dark) .bg-\[\#0f172a\],
-html:not(.dark) .bg-slate-900,
-html:not(.dark) .bg-slate-900\/90,
-html:not(.dark) .bg-slate-900\/80,
-html:not(.dark) .bg-slate-900\/70,
-html:not(.dark) .bg-slate-900\/60,
-html:not(.dark) .bg-slate-900\/50 {
+html:not(.dark) .bg-\[\#0f172a\]\/60 {
   background-color: #ffffff !important;
 }
-html:not(.dark) .bg-slate-800,
-html:not(.dark) .bg-slate-800\/80,
-html:not(.dark) .bg-slate-800\/60 {
+html:not(.dark) [class*="bg-slate-800"],
+html:not(.dark) .hover\:bg-\[\#131d35\]:hover {
   background-color: #f1f5f9 !important;
 }
-html:not(.dark) .border-slate-800,
-html:not(.dark) .border-slate-800\/80,
-html:not(.dark) .border-slate-700,
-html:not(.dark) .border-slate-700\/80 {
+/* Dark gradients (hero & category banners) */
+html:not(.dark) [class*="from-[#"],
+html:not(.dark) [class*="from-slate-900"] {
+  --tw-gradient-from: #ecfdf5 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(248, 250, 252, 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #f8fafc, var(--tw-gradient-to) !important;
+}
+html:not(.dark) [class*="via-[#"],
+html:not(.dark) [class*="via-slate-900"] {
+  --tw-gradient-stops: var(--tw-gradient-from), #f8fafc var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+html:not(.dark) [class*="to-[#"],
+html:not(.dark) [class*="to-slate-9"] {
+  --tw-gradient-to: #ffffff var(--tw-gradient-to-position) !important;
+}
+/* Borders */
+html:not(.dark) [class*="border-slate-800"],
+html:not(.dark) [class*="border-slate-700"] {
   border-color: #e2e8f0 !important;
 }
+/* Typography contrast */
 html:not(.dark) .text-white,
 html:not(.dark) .text-slate-100,
 html:not(.dark) .text-slate-200 {
@@ -77,6 +88,22 @@ html:not(.dark) .text-slate-200 {
 html:not(.dark) .text-slate-300,
 html:not(.dark) .text-slate-400 {
   color: #475569 !important;
+}
+html:not(.dark) .text-emerald-300,
+html:not(.dark) .text-emerald-400 {
+  color: #047857 !important;
+}
+html:not(.dark) .from-emerald-400 {
+  --tw-gradient-from: #059669 var(--tw-gradient-from-position) !important;
+}
+html:not(.dark) .to-teal-300 {
+  --tw-gradient-to: #0d9488 var(--tw-gradient-to-position) !important;
+}
+html:not(.dark) .hover\:text-white:hover {
+  color: #0f172a !important;
+}
+html:not(.dark) .bg-emerald-500.text-slate-950 {
+  color: #ffffff !important;
 }
 html:not(.dark) ::-webkit-scrollbar-track {
   background: #f1f5f9;

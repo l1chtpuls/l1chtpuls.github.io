@@ -36,29 +36,29 @@ export const Header: React.FC = () => {
   return (
     <>
       <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#090d16]/85 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-400 p-0.5 shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+          <Link to="/" className="flex items-center gap-2.5 group shrink-0 whitespace-nowrap">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-400 p-0.5 shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform shrink-0">
               <div className="w-full h-full bg-[#0a0f1d] rounded-[10px] flex items-center justify-center text-emerald-400">
                 <BrandLogo className="w-5 h-5" />
               </div>
             </div>
-            <div>
+            <div className="leading-tight">
               <div className="flex items-center gap-1.5">
-                <span className="font-extrabold text-lg tracking-tight text-white group-hover:text-emerald-400 transition-colors">
+                <span className="font-extrabold text-base tracking-tight text-white group-hover:text-emerald-400 transition-colors whitespace-nowrap">
                   Omni Tool
                 </span>
-                <span className="px-1.5 py-0.2 bg-emerald-500/10 text-emerald-400 text-[10px] font-bold border border-emerald-500/30 rounded">
-                  50 TOOLS
+                <span className="px-1.5 py-0.5 bg-emerald-500/10 text-emerald-400 text-[10px] font-bold border border-emerald-500/30 rounded whitespace-nowrap">
+                  50
                 </span>
               </div>
-              <p className="text-[10px] text-slate-400 -mt-0.5 hidden sm:block">Hiểu rõ thiết bị · Kiểm tra trực tiếp</p>
+              <p className="text-[10px] text-slate-400 hidden xl:block whitespace-nowrap">Hiểu rõ thiết bị · Kiểm tra trực tiếp</p>
             </div>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-0.5 shrink-0">
             {CATEGORIES.map(cat => {
               const catTools = TOOLS.filter(t => t.category === cat.id);
               const isActive = location.pathname.startsWith(`/${cat.id}`);
@@ -72,14 +72,14 @@ export const Header: React.FC = () => {
                 >
                   <Link
                     to={`/${cat.id}`}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-all ${
+                    className={`px-2 py-1.5 rounded-lg text-[13px] font-medium flex items-center gap-1 whitespace-nowrap transition-all ${
                       isActive 
                         ? 'text-emerald-400 bg-emerald-500/10' 
                         : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                     }`}
                   >
                     <span>{cat.name}</span>
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${activeDropdown === cat.id ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-3 h-3 shrink-0 transition-transform ${activeDropdown === cat.id ? 'rotate-180' : ''}`} />
                   </Link>
 
                   {/* Dropdown Menu */}
@@ -111,14 +111,14 @@ export const Header: React.FC = () => {
           </nav>
 
           {/* Search & Actions */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="flex items-center gap-2 px-3 py-1.5 text-xs text-slate-400 bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 rounded-xl transition-all shadow-inner"
+              className="flex items-center gap-2 px-2.5 py-1.5 text-xs text-slate-400 bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 rounded-xl transition-all shadow-inner whitespace-nowrap shrink-0"
             >
-              <Search className="w-3.5 h-3.5 text-slate-400" />
+              <Search className="w-3.5 h-3.5 text-slate-400 shrink-0" />
               <span className="hidden sm:inline">Tìm công cụ...</span>
-              <kbd className="hidden sm:inline px-1.5 py-0.5 text-[10px] bg-slate-800 border border-slate-700 rounded font-mono text-slate-400">Ctrl K</kbd>
+              <kbd className="hidden xl:inline px-1.5 py-0.5 text-[10px] bg-slate-800 border border-slate-700 rounded font-mono text-slate-400 whitespace-nowrap">Ctrl K</kbd>
             </button>
 
             <button
