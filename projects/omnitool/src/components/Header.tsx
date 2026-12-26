@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Search, ChevronDown, Menu, X } from 'lucide-react';
+import { Search, ChevronDown, Menu, X, Sun, Moon } from 'lucide-react';
 import { CATEGORIES, TOOLS } from '../data/tools';
 import { SearchModal } from './SearchModal';
 import { DynamicIcon } from './DynamicIcon';
@@ -10,7 +10,23 @@ export const Header: React.FC = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [isLight, setIsLight] = useState<boolean>(() =>
+    typeof document !== 'undefined' && !document.documentElement.classList.contains('dark')
+  );
   const location = useLocation();
+
+  const toggleTheme = () => {
+    const nextLight = !isLight;
+    const nextTheme = nextLight ? 'light' : 'dark';
+    setIsLight(nextLight);
+    document.documentElement.dataset.theme = nextTheme;
+    document.documentElement.classList.toggle('dark', !nextLight);
+    try {
+      localStorage.setItem('l1chtpuls-theme', nextTheme);
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   React.useEffect(() => {
     setActiveDropdown(null);
@@ -103,6 +119,17 @@ export const Header: React.FC = () => {
               <Search className="w-3.5 h-3.5 text-slate-400" />
               <span className="hidden sm:inline">Tìm công cụ...</span>
               <kbd className="hidden sm:inline px-1.5 py-0.5 text-[10px] bg-slate-800 border border-slate-700 rounded font-mono text-slate-400">Ctrl K</kbd>
+            </button>
+
+            <button
+              onClick={toggleTheme}
+              type="button"
+              aria-label={isLight ? 'Chuyển sang giao diện tối' : 'Chuyển sang giao diện sáng'}
+              aria-pressed={isLight}
+              title={isLight ? 'Dark mode' : 'Light mode'}
+              className="p-2 rounded-xl text-slate-300 bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 transition-all"
+            >
+              {isLight ? <Sun className="w-4 h-4 text-amber-500" /> : <Moon className="w-4 h-4 text-slate-300" />}
             </button>
 
             {/* Mobile menu button */}

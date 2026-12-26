@@ -266,20 +266,21 @@
         }
       }
 
-      // ---- Theme (Light / Dark) ----
+      // ---- Theme (Light / Dark) synced with main site ----
+      var THEME_KEY = 'l1chtpuls-theme';
       var themeBtn = document.getElementById('al-theme-toggle');
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         themeBtn.textContent = theme === 'dark' ? '☀️ Sáng' : '🌙 Tối';
-        try { localStorage.setItem('amlich-theme', theme); } catch (e) {}
+        try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
       }
       var isEmbed = new URLSearchParams(window.location.search).get('embed') === '1';
       var savedTheme = null;
-      try { savedTheme = localStorage.getItem('amlich-theme'); } catch (e) {}
+      try { savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem('amlich-theme'); } catch (e) {}
       if (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
         savedTheme = 'dark';
       }
-      applyTheme(isEmbed ? 'dark' : (savedTheme || 'light'));
+      applyTheme(isEmbed ? (savedTheme || 'dark') : (savedTheme || 'light'));
       themeBtn.addEventListener('click', function () {
         var cur = document.documentElement.getAttribute('data-theme');
         applyTheme(cur === 'dark' ? 'light' : 'dark');

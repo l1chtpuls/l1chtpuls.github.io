@@ -28,6 +28,41 @@
   const soundIcon = document.getElementById("sound-icon");
   const btnSakura = document.getElementById("btn-sakura");
   const btnFireworks = document.getElementById("btn-fireworks");
+  const btnTheme = document.getElementById("btn-theme");
+  const themeIcon = document.getElementById("theme-icon");
+  const themeLabel = document.getElementById("theme-label");
+
+  // Sync theme with main site (l1chtpuls-theme)
+  const THEME_KEY = "l1chtpuls-theme";
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const isLight = theme === "light";
+    if (themeIcon) themeIcon.textContent = isLight ? "☀️" : "🌙";
+    if (themeLabel) themeLabel.textContent = isLight ? "Light" : "Dark";
+    if (btnTheme) {
+      btnTheme.setAttribute("aria-pressed", String(isLight));
+      btnTheme.classList.toggle("active", isLight);
+    }
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // Ignore storage errors
+    }
+  }
+  const initialTheme = (() => {
+    try {
+      return localStorage.getItem(THEME_KEY);
+    } catch {
+      return null;
+    }
+  })() || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  applyTheme(initialTheme);
+  if (btnTheme) {
+    btnTheme.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+      applyTheme(next);
+    });
+  }
 
   const ONE_MIN = 60 * 1000;
   const ONE_HR = 60 * ONE_MIN;

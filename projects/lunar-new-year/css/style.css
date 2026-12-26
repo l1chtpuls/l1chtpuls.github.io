@@ -1,3 +1,29 @@
+:root[data-theme="light"] {
+  --color-white: #2c1420;
+  --color-glass: rgba(255, 248, 250, 0.72);
+  --color-glass-strong: rgba(255, 255, 255, 0.88);
+  --color-border: rgba(157, 23, 77, 0.22);
+  --color-shadow: 0 8px 32px rgba(131, 24, 67, 0.16);
+  --color-accent: #be123c;
+}
+
+:root[data-theme="light"] body::before {
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 241, 245, 0.62) 0%,
+    rgba(252, 231, 243, 0.78) 100%
+  );
+}
+
+:root[data-theme="light"] .heading h3,
+:root[data-theme="light"] .heading h1,
+:root[data-theme="light"] .subtitle,
+:root[data-theme="light"] .box .num,
+:root[data-theme="light"] .box .text,
+:root[data-theme="light"] .ctrl-btn {
+  text-shadow: none;
+}
+
 :root {
   --color-white: #ffffff;
   --color-black: #202020;

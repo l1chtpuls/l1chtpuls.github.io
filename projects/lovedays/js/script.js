@@ -180,16 +180,24 @@ function initLanguageToggle() {
    1. CHẾ ĐỘ ĐÊM LÃNG MẠN (NIGHT STARRY MODE)
    ========================================================== */
 function initThemeToggle() {
+  const THEME_KEY = "l1chtpuls-theme";
   const themeToggleBtn = document.getElementById("theme-toggle");
   const themeText = document.getElementById("theme-text");
   if (!themeToggleBtn) return;
 
-  // Lấy theme đã lưu hoặc mặc định theo thời gian thực tế (nếu sau 18h tối tự bật đêm)
-  const savedTheme = localStorage.getItem("love_theme");
+  // Đồng bộ theme với toàn bộ site (l1chtpuls-theme), fallback love_theme cũ hoặc theo giờ thực tế
+  const rawSaved = localStorage.getItem(THEME_KEY) || localStorage.getItem("love_theme");
   const currentHour = new Date().getHours();
   const isNightDefault = currentHour >= 18 || currentHour < 6;
+  const startNight =
+    rawSaved === "dark" || rawSaved === "night"
+      ? true
+      : rawSaved === "light" || rawSaved === "day"
+        ? false
+        : isNightDefault;
 
-  if (savedTheme === "night" || (!savedTheme && isNightDefault)) {
+  document.documentElement.dataset.theme = startNight ? "dark" : "light";
+  if (startNight) {
     document.body.classList.add("night-mode");
     if (themeText) themeText.textContent = (LOVE_I18N[currentLang] || LOVE_I18N.vi).dayMode;
   } else {
@@ -199,11 +207,13 @@ function initThemeToggle() {
 
   themeToggleBtn.addEventListener("click", () => {
     const isNight = document.body.classList.toggle("night-mode");
+    const nextTheme = isNight ? "dark" : "light";
+    document.documentElement.dataset.theme = nextTheme;
     const t = LOVE_I18N[currentLang] || LOVE_I18N.vi;
     if (themeText) {
       themeText.textContent = isNight ? t.dayMode : t.nightMode;
     }
-    localStorage.setItem("love_theme", isNight ? "night" : "day");
+    localStorage.setItem(THEME_KEY, nextTheme);
   });
 }
 

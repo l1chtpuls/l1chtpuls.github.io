@@ -15,6 +15,30 @@
     const soundBtn = document.querySelector('#toggle-sound')
     const previewBtn = document.querySelector('#preview-celebration')
     const fullscreenBtn = document.querySelector('#toggle-fullscreen')
+    const themeBtn = document.querySelector('#toggle-theme')
+
+    // Sync theme with main site (l1chtpuls-theme)
+    const THEME_KEY = 'l1chtpuls-theme'
+    const applyTheme = (theme) => {
+        document.documentElement.dataset.theme = theme
+        const isLight = theme === 'light'
+        if (themeBtn) {
+            themeBtn.textContent = isLight ? '☀️ Light' : '🌙 Dark'
+            themeBtn.setAttribute('aria-pressed', String(isLight))
+        }
+        try {
+            localStorage.setItem(THEME_KEY, theme)
+        } catch {}
+    }
+    const savedTheme = (() => {
+        try { return localStorage.getItem(THEME_KEY) } catch { return null }
+    })()
+    applyTheme(savedTheme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'))
+    if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+            applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light')
+        })
+    }
 
     const currentYear = new Date().getFullYear()
     const targetYear = currentYear + 1
