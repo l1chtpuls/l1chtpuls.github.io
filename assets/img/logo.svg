@@ -1,1 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 64 64"><defs><linearGradient id="badge-bg" x1="6" x2="58" y1="4" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#182235"/><stop offset="55%" stop-color="#0f1522"/><stop offset="100%" stop-color="#090d14"/></linearGradient><linearGradient id="rim-grad" x1="4" x2="60" y1="4" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8cb4ff" stop-opacity=".65"/><stop offset="50%" stop-color="#2c3b55" stop-opacity=".35"/><stop offset="100%" stop-color="#3aefb6" stop-opacity=".6"/></linearGradient><radialGradient id="core-glow" cx="50%" cy="45%" r="50%"><stop offset="0%" stop-color="#759fff" stop-opacity=".22"/><stop offset="100%" stop-color="#759fff" stop-opacity="0"/></radialGradient><linearGradient id="s-grad" x1="12" x2="34" y1="16" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#a6c8ff"/><stop offset="50%" stop-color="#759fff"/><stop offset="100%" stop-color="#4e73df"/></linearGradient><linearGradient id="n-grad" x1="30" x2="52" y1="16" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#58f5c8"/><stop offset="100%" stop-color="#1ec997"/></linearGradient><filter id="monogram-shadow" width="130%" height="130%" x="-15%" y="-15%"><feDropShadow dx="0" dy="2" flood-color="#000" flood-opacity=".55" stdDeviation="2.2"/></filter></defs><rect width="59" height="59" x="2.5" y="2.5" fill="url(#badge-bg)" stroke="url(#rim-grad)" stroke-width="1.8" rx="16.5"/><rect width="56" height="56" x="4" y="4" fill="url(#core-glow)" rx="15"/><path stroke="#fff" stroke-opacity=".04" stroke-width="1" d="M12 52L52 12"/><g filter="url(#monogram-shadow)"><path fill="url(#s-grad)" d="M29.5 18H20.8C16.4 18 13.5 20.6 13.5 24.4C13.5 28 16 30.1 20.4 31.2L24.2 32.1C26.7 32.7 27.8 33.6 27.8 35.1C27.8 36.8 26.3 37.9 23.8 37.9H14.5C13.9 37.9 13.5 38.3 13.5 38.9V42.8C13.5 44.6 14.9 46 16.7 46H24.6C29.4 46 32.5 43.3 32.5 39.1C32.5 35.3 29.9 33.1 25.1 31.9L21.4 31C19 30.4 18 29.6 18 28.2C18 26.6 19.4 25.6 21.8 25.6H29.5C30.1 25.6 30.5 25.2 30.5 24.6V19C30.5 18.4 30.1 18 29.5 18Z"/><path fill="url(#n-grad)" d="M35.5 19C35.5 18.4 35.9 18 36.5 18H39.8C40.5 18 41.1 18.4 41.5 19L46.5 28.2V19C46.5 18.4 46.9 18 47.5 18H50C50.6 18 51 18.4 51 19V45C51 45.6 50.6 46 50 46H46.7C46 46 45.4 45.6 45 45L40 35.8V45C40 45.6 39.6 46 39 46H36.5C35.9 46 35.5 45.6 35.5 45V19Z"/></g><path fill="#a6c8ff" d="M49.5 10.5L50.4 12.6L52.5 13.5L50.4 14.4L49.5 16.5L48.6 14.4L46.5 13.5L48.6 12.6L49.5 10.5Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="l1chtpuls logo">
+  <defs>
+    <linearGradient id="bg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#192338" />
+      <stop offset="52%" stop-color="#0f1626" />
+      <stop offset="100%" stop-color="#070b12" />
+    </linearGradient>
+    <linearGradient id="rim" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#759fff" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#3aefb6" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.75" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#3aefb6" stop-opacity="0.28" />
+      <stop offset="48%" stop-color="#759fff" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#090d16" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="gearGrad" x1="22" y1="22" x2="106" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa" />
+      <stop offset="100%" stop-color="#3aefb6" />
+    </linearGradient>
+    <linearGradient id="pulseGrad" x1="28" y1="64" x2="100" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93c5fd" />
+      <stop offset="50%" stop-color="#3aefb6" />
+      <stop offset="100%" stop-color="#a78bfa" />
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.55" />
+    </filter>
+  </defs>
+
+  <!-- Squircle badge -->
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bg)" stroke="url(#rim)" stroke-width="3" />
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#glow)" />
+
+  <!-- Diagonal sheen & corner circuit nodes -->
+  <path d="M22 106 L106 22" stroke="#ffffff" stroke-opacity="0.045" stroke-width="2" />
+  <g stroke="url(#gearGrad)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.58">
+    <path d="M20 34 H32 L38 28" />
+    <path d="M108 34 H96 L90 28" />
+    <path d="M20 94 H32 L38 100" />
+    <path d="M108 94 H96 L90 100" />
+  </g>
+  <g fill="#3aefb6" opacity="0.85">
+    <circle cx="20" cy="34" r="3" />
+    <circle cx="108" cy="34" r="3" />
+    <circle cx="20" cy="94" r="3" />
+    <circle cx="108" cy="94" r="3" />
+  </g>
+
+  <!-- Precision Mechatronics gear emblem -->
+  <g filter="url(#softShadow)">
+    <g transform="translate(64 64) scale(0.92)" fill="none" stroke="url(#gearGrad)" stroke-width="5" stroke-linejoin="round">
+      <path d="
+        M -9,-42 L 9,-42 L 11,-33
+        A 34,34 0 0,1 22,-28 L 30,-33 L 41,-22 L 36,-14
+        A 34,34 0 0,1 40,-3 L 49,-1 L 49,15 L 40,17
+        A 34,34 0 0,1 35,26 L 40,34 L 29,45 L 21,40
+        A 34,34 0 0,1 10,44 L 8,53 L -8,53 L -10,44
+        A 34,34 0 0,1 -21,40 L -29,45 L -40,34 L -35,26
+        A 34,34 0 0,1 -40,15 L -49,13 L -49,-3 L -40,-5
+        A 34,34 0 0,1 -36,-16 L -41,-24 L -30,-35 L -22,-30
+        A 34,34 0 0,1 -11,-35 Z
+      " transform="translate(0 -5.5)" />
+    </g>
+
+    <!-- Inner dark chip core -->
+    <circle cx="64" cy="64" r="29" fill="#0b101b" stroke="url(#rim)" stroke-width="2.5" />
+
+    <!-- Light-pulse code core: < / > merged with pulse line -->
+    <g fill="none" stroke="url(#pulseGrad)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M51 54 L41 64 L51 74" />
+      <path d="M77 54 L87 64 L77 74" />
+      <path d="M55 64 H59 L62.5 54 L66.5 74 L70 64 H73" stroke="#3aefb6" stroke-width="3.6" />
+    </g>
+  </g>
+
+  <!-- Signature spark -->
+  <path d="M98 20 L100 25 L105 27 L100 29 L98 34 L96 29 L91 27 L96 25 Z" fill="#a6c8ff" opacity="0.92" />
+</svg>
