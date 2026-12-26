@@ -109,6 +109,12 @@ html:not(.dark) .text-slate-300,
 html:not(.dark) .text-slate-400 {
   color: #475569 !important;
 }
+html:not(.dark) .border-b-slate-950\/60 {
+  border-bottom-color: #cbd5e1 !important;
+}
+html:not(.dark) .border-b-emerald-600\/60 {
+  border-bottom-color: #10b981 !important;
+}
 html:not(.dark) .text-emerald-300,
 html:not(.dark) .text-emerald-400 {
   color: #047857 !important;

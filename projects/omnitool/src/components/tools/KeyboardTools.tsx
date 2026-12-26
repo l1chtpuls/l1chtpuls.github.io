@@ -64,7 +64,7 @@ const MAIN_ROWS: KeyDef[][] = [
   ],
   // Row 3: ASDF
   [
-    { code: 'CapsLock', label: 'Caps Lock', width: 'w-18' },
+    { code: 'CapsLock', label: 'Caps Lock', width: 'w-[74px]' },
     { code: 'KeyA', label: 'A' },
     { code: 'KeyS', label: 'S' },
     { code: 'KeyD', label: 'D' },
@@ -76,11 +76,11 @@ const MAIN_ROWS: KeyDef[][] = [
     { code: 'KeyL', label: 'L' },
     { code: 'Semicolon', label: '; :' },
     { code: 'Quote', label: "' \"" },
-    { code: 'Enter', label: 'Enter ⏎', width: 'w-22' },
+    { code: 'Enter', label: 'Enter ⏎', width: 'w-[92px]' },
   ],
   // Row 4: ZXCV
   [
-    { code: 'ShiftLeft', label: '⇧ Shift', width: 'w-22' },
+    { code: 'ShiftLeft', label: '⇧ Shift', width: 'w-[98px]' },
     { code: 'KeyZ', label: 'Z' },
     { code: 'KeyX', label: 'X' },
     { code: 'KeyC', label: 'C' },
@@ -139,16 +139,16 @@ const NAV_ROWS: KeyDef[][] = [
 
 // NUMPAD CLUSTER (HỖ TRỢ ĐẦY ĐỦ CỤM NÚT BACK / PLAY-PAUSE / NEXT TRÊN DELL PRECISION M4800)
 const NUMPAD_ROWS: KeyDef[][] = [
-  // Row 0: Hàng nút điều khiển đa phương tiện trên Dell Precision M4800 (Back, Pause/Play ở giữa, Next, Stop)
+  // Row 0: Hàng nút điều khiển đa phương tiện
   [
-    { code: 'MediaTrackPrevious', label: '⏮ Back', width: 'w-11' },
-    { code: 'MediaPlayPause', label: '⏯ Play', width: 'w-11' },
-    { code: 'MediaTrackNext', label: '⏭ Next', width: 'w-11' },
-    { code: 'MediaStop', label: '⏹ Stop', width: 'w-11' },
+    { code: 'MediaTrackPrevious', label: '⏮', subLabel: 'Back', width: 'w-11' },
+    { code: 'MediaPlayPause', label: '⏯', subLabel: 'Play', width: 'w-11' },
+    { code: 'MediaTrackNext', label: '⏭', subLabel: 'Next', width: 'w-11' },
+    { code: 'MediaStop', label: '⏹', subLabel: 'Stop', width: 'w-11' },
   ],
   // Row 1: NumLock, /, *, -
   [
-    { code: 'NumLock', label: 'Num 🔒' },
+    { code: 'NumLock', label: 'Num', subLabel: 'Lock' },
     { code: 'NumpadDivide', label: '/' },
     { code: 'NumpadMultiply', label: '*' },
     { code: 'NumpadSubtract', label: '-' },
@@ -172,11 +172,11 @@ const NUMPAD_ROWS: KeyDef[][] = [
     { code: 'Numpad1', label: '1' },
     { code: 'Numpad2', label: '2' },
     { code: 'Numpad3', label: '3' },
-    { code: 'NumpadEnter', label: 'Enter ⏎' },
+    { code: 'NumpadEnter', label: 'Enter', subLabel: '⏎' },
   ],
   // Row 5: 0, ., ,
   [
-    { code: 'Numpad0', label: '0', width: 'w-22' },
+    { code: 'Numpad0', label: '0', width: 'w-[94px]' },
     { code: 'NumpadDecimal', label: '.' },
     { code: 'NumpadComma', label: ',' },
   ]
@@ -184,13 +184,13 @@ const NUMPAD_ROWS: KeyDef[][] = [
 
 // EXTRA MULTIMEDIA & LAPTOP QUICK-BAR (ÂM LƯỢNG & TIỆN ÍCH LAPTOP)
 const EXTRA_MEDIA_KEYS: KeyDef[] = [
-  { code: 'AudioVolumeMute', label: 'Mute 🔇' },
-  { code: 'AudioVolumeDown', label: 'Vol- 🔉' },
-  { code: 'AudioVolumeUp', label: 'Vol+ 🔊' },
-  { code: 'LaunchApp2', label: 'Calc 🧮' },
-  { code: 'LaunchMail', label: 'Mail ✉️' },
-  { code: 'BrowserHome', label: 'Home 🏠' },
-  { code: 'Sleep', label: 'Sleep 💤' }
+  { code: 'AudioVolumeMute', label: '🔇', subLabel: 'Mute', width: 'w-12' },
+  { code: 'AudioVolumeDown', label: '🔉', subLabel: 'Vol-', width: 'w-12' },
+  { code: 'AudioVolumeUp', label: '🔊', subLabel: 'Vol+', width: 'w-12' },
+  { code: 'LaunchApp2', label: '🧮', subLabel: 'Calc', width: 'w-12' },
+  { code: 'LaunchMail', label: '✉️', subLabel: 'Mail', width: 'w-12' },
+  { code: 'BrowserHome', label: '🏠', subLabel: 'Home', width: 'w-12' },
+  { code: 'Sleep', label: '💤', subLabel: 'Sleep', width: 'w-12' }
 ];
 
 // Helper: Normalize key codes across OS & Browsers (Windows Snip, Dell Fn combos, PrintScreen)
@@ -500,18 +500,18 @@ export const KeyboardTesterTool: React.FC = () => {
       <button
         key={key.code}
         onClick={() => handleVirtualKeyClick(key)}
-        className={`${heightClass} ${widthClass} rounded-lg text-[11px] font-mono font-semibold flex flex-col items-center justify-center transition-all duration-75 select-none text-center px-0.5 shrink-0 cursor-pointer ${
+        className={`${heightClass} ${widthClass} rounded-lg text-[11px] font-mono font-semibold flex flex-col items-center justify-center gap-0.5 transition-all duration-75 select-none text-center px-1 shrink-0 cursor-pointer ${
           isActive
-            ? 'bg-emerald-500 text-slate-950 font-black scale-95 shadow-lg shadow-emerald-500/50'
+            ? 'bg-emerald-500 text-slate-950 border border-emerald-400 border-b-2 border-b-emerald-600 font-black translate-y-[1px] shadow-md shadow-emerald-500/40'
             : isTested
-            ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 shadow-inner'
-            : 'bg-slate-800/90 text-slate-300 border border-slate-700/60 hover:border-slate-500 active:scale-95'
+            ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 border-b-[3px] border-b-emerald-600/60'
+            : 'bg-slate-800/90 text-slate-300 border border-slate-700/70 border-b-[3px] border-b-slate-950/60 hover:border-emerald-500/50 hover:text-white active:translate-y-[1px]'
         }`}
         title={`${key.label} (${key.code})${key.subLabel ? ` - ${key.subLabel}` : ''}`}
       >
-        <span className="truncate leading-tight">{key.label}</span>
+        <span className="truncate max-w-full leading-none">{key.label}</span>
         {key.subLabel && (
-          <span className={`text-[8px] leading-none ${isActive ? 'text-slate-900 font-bold' : isTested ? 'text-emerald-400 font-medium' : 'text-amber-400 font-medium'}`}>
+          <span className={`text-[8px] leading-none truncate max-w-full ${isActive ? 'text-slate-950 font-bold' : isTested ? 'text-emerald-400 font-medium' : 'text-amber-400 font-medium'}`}>
             {key.subLabel}
           </span>
         )}
