@@ -26,7 +26,8 @@ Personal blog, portfolio, and interactive web experiments by **Phạm Huy Hùng 
 │   ├── lunar-new-year/         # Lunar New Year Countdown with Sakura & Fireworks
 │   ├── new-year/               # New Year Countdown with Fireworks over Hanoi
 │   ├── amlichvn/               # Âm Lịch Việt Nam (Vietnamese Lunar Calendar)
-│   └── lovedays/               # Love Days counter (VI/EN, day/night canvas, music)
+│   ├── lovedays/               # Love Days counter (VI/EN, day/night canvas, music)
+│   └── omnitool/               # OmniTool 50-in-1 (React + TypeScript + Vite, built in CI)
 ├── assets/
 │   ├── css/site.css            # Shared styles (main site, About, 404)
 │   ├── js/site.js              # Shared header, footer, theme, i18n, 404 tile

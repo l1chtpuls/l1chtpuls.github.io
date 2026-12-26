@@ -46,3 +46,9 @@ jobs:
 
       - name: Run AmLichVN tests
         run: node projects/amlichvn/tests/test_amlich.js
+
+      - name: Build OmniTool
+        working-directory: projects/omnitool
+        run: |
+          npm ci
+          npm run build
