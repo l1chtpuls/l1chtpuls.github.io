@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="l1chtpuls Mechatronics and Code Avatar">
+  <defs>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#759fff" />
+      <stop offset="100%" stop-color="#3aefb6" />
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3aefb6" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#759fff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle dark core backdrop -->
+  <circle cx="64" cy="64" r="60" fill="#101520" />
+  <circle cx="64" cy="64" r="52" fill="url(#coreGlow)" />
+
+  <!-- Outer precision ring -->
+  <circle cx="64" cy="64" r="57" fill="none" stroke="url(#accentGrad)" stroke-width="1.5" stroke-opacity="0.45" stroke-dasharray="6 4" />
+
+  <!-- PCB circuit traces -->
+  <g stroke="url(#accentGrad)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.65">
+    <path d="M18 46 H29 L35 40" />
+    <path d="M110 46 H99 L93 40" />
+    <path d="M18 82 H29 L35 88" />
+    <path d="M110 82 H99 L93 88" />
+  </g>
+  <g fill="#3aefb6">
+    <circle cx="18" cy="46" r="2.6" />
+    <circle cx="110" cy="46" r="2.6" />
+    <circle cx="18" cy="82" r="2.6" />
+    <circle cx="110" cy="82" r="2.6" />
+  </g>
+
+  <!-- Minimalist precision gear (8 teeth) -->
+  <g transform="translate(64 64)" fill="none" stroke="url(#accentGrad)" stroke-width="3.2" stroke-linejoin="round">
+    <path d="
+      M -7,-38 L 7,-38 L 9,-30
+      A 31,31 0 0,1 18,-26 L 25,-30 L 35,-20 L 31,-13
+      A 31,31 0 0,1 35,-4 L 42,-2 L 42,12 L 34,14
+      A 31,31 0 0,1 30,22 L 34,29 L 24,39 L 17,35
+      A 31,31 0 0,1 8,39 L 6,46 L -8,46 L -10,38
+      A 31,31 0 0,1 -19,34 L -26,38 L -36,28 L -32,21
+      A 31,31 0 0,1 -36,12 L -43,10 L -43,-4 L -35,-6
+      A 31,31 0 0,1 -31,-15 L -35,-22 L -25,-32 L -18,-28
+      A 31,31 0 0,1 -9,-32 Z
+    " transform="translate(0 -4) scale(0.92)" />
+  </g>
+
+  <!-- Inner chip circle -->
+  <circle cx="64" cy="64" r="25" fill="#0b1019" stroke="url(#accentGrad)" stroke-width="2" stroke-opacity="0.85" />
+
+  <!-- Code brackets & slash: </> -->
+  <g fill="none" stroke="url(#accentGrad)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M55 55 L46 64 L55 73" />
+    <path d="M73 55 L82 64 L73 73" />
+    <path d="M67 52 L61 76" stroke="#3aefb6" stroke-width="3.2" />
+  </g>
+</svg>

@@ -641,9 +641,8 @@ main.container {
   display: block;
   width: 84px;
   height: 84px;
-  padding: 10px;
   border-radius: 50%;
-  background: var(--bg);
+  background: #101520;
 }
 
 .about-hero-body {
