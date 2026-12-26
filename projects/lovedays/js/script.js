@@ -861,3 +861,26 @@ function initMilestones() {
     msRoundDays.textContent = daysLeftRound;
   }
 }
+
+/* ==========================================================
+   10. PHÍM TẮT TIỆN DỤNG (Space: Phát/Dừng, N: Bài tiếp, M: Ngày/Đêm)
+   ========================================================== */
+document.addEventListener("keydown", (e) => {
+  const tag = e.target && e.target.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON" || tag === "A") return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const key = e.key.toLowerCase();
+  if (key === " ") {
+    const toggle = document.getElementById("btn-toggle");
+    if (toggle) {
+      e.preventDefault();
+      toggle.click();
+    }
+  } else if (key === "n") {
+    const next = document.getElementById("btn-next");
+    if (next) next.click();
+  } else if (key === "m") {
+    const theme = document.getElementById("theme-toggle");
+    if (theme) theme.click();
+  }
+});

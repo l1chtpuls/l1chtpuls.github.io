@@ -216,6 +216,38 @@ body.night-mode .glass-card:hover {
   }
 }
 
+#clock-card { animation-delay: 0.04s; }
+#quote-card { animation-delay: 0.1s; }
+#info { animation-delay: 0.16s; }
+#milestone-card { animation-delay: 0.22s; }
+#music-player { animation-delay: 0.28s; }
+
+.milestone-item {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.milestone-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(236, 64, 122, 0.45);
+  box-shadow: 0 8px 20px -10px rgba(236, 64, 122, 0.35);
+}
+
+.avatar-wrapper .avt {
+  transition: transform 0.28s ease;
+}
+
+.avatar-wrapper:hover .avt {
+  transform: scale(1.06);
+}
+
+.time-box {
+  transition: transform 0.18s ease;
+}
+
+.time-box:hover {
+  transform: translateY(-2px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glass-card {
     animation: none;
