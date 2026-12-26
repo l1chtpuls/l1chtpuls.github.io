@@ -26,12 +26,13 @@ export const CategoryPage: React.FC = () => {
     <div className="space-y-8">
       {/* Category Header */}
       <div className="p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-slate-900/80 to-[#0c1424] border border-slate-800 relative overflow-hidden">
-        <Link to="/" className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-emerald-400 mb-4 transition-colors">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_90%_20%,rgba(16,185,129,0.12),transparent)] pointer-events-none" />
+        <Link to="/" className="relative inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-emerald-400 mb-4 transition-colors">
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Tất cả danh mục</span>
         </Link>
 
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
               <DynamicIcon name={category.icon} size={28} />

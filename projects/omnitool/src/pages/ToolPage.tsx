@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ShieldCheck, Share2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ShieldCheck, Share2, Check } from 'lucide-react';
 import { TOOLS, CATEGORIES } from '../data/tools';
 import { DynamicIcon } from '../components/DynamicIcon';
 
@@ -51,6 +51,7 @@ import {
 
 export const ToolPage: React.FC = () => {
   const { categoryId, slug } = useParams<{ categoryId: string; slug: string }>();
+  const [copied, setCopied] = useState(false);
 
   const tool = TOOLS.find(t => t.category === categoryId && t.slug === slug);
   const category = CATEGORIES.find(c => c.id === categoryId);
@@ -170,20 +171,30 @@ export const ToolPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              to={`/${category.id}`}
+              className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-300 border border-slate-800 flex items-center gap-1.5 transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>{category.name}</span>
+            </Link>
             <button
+              type="button"
               onClick={() => {
                 if (navigator.share) {
-                  navigator.share({ title: tool.title, url: window.location.href });
-                } else {
-                  navigator.clipboard.writeText(window.location.href);
-                  alert('Đã sao chép liên kết công cụ!');
+                  navigator.share({ title: tool.title, url: window.location.href }).catch(() => {});
+                } else if (navigator.clipboard) {
+                  navigator.clipboard.writeText(window.location.href).then(() => {
+                    setCopied(true);
+                    window.setTimeout(() => setCopied(false), 2000);
+                  }).catch(() => {});
                 }
               }}
               className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 flex items-center gap-1.5 transition-colors"
             >
-              <Share2 className="w-3.5 h-3.5" />
-              <span>Chia sẻ</span>
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Đã sao chép!' : 'Chia sẻ'}</span>
             </button>
           </div>
         </div>
@@ -211,7 +222,7 @@ export const ToolPage: React.FC = () => {
               <Link
                 key={rt.id}
                 to={`/${rt.category}/${rt.slug}`}
-                className="p-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-850 border border-slate-800 hover:border-slate-700 transition-all flex items-center justify-between group"
+                className="p-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-800/70 border border-slate-800 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all flex items-center justify-between group"
               >
                 <div className="flex items-center gap-2.5 truncate">
                   <DynamicIcon name={rt.icon} size={16} className="text-slate-400 group-hover:text-emerald-400 shrink-0" />

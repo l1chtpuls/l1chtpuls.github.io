@@ -130,7 +130,7 @@ export const HomePage: React.FC = () => {
       {/* Categories Showcase */}
       <section className="space-y-6 pt-6">
         <h2 className="text-xl font-bold text-white flex items-center gap-2">
-          <span>9 Nhóm kiểm tra chuyên biệt</span>
+          <span>{CATEGORIES.length} Nhóm kiểm tra chuyên biệt</span>
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -140,7 +140,7 @@ export const HomePage: React.FC = () => {
               <Link
                 key={cat.id}
                 to={`/${cat.id}`}
-                className="p-5 rounded-2xl bg-gradient-to-br from-slate-900/90 to-slate-900/40 border border-slate-800 hover:border-slate-700 hover:bg-slate-850 transition-all group flex flex-col justify-between"
+                className="p-5 rounded-2xl bg-gradient-to-br from-slate-900/90 to-slate-900/40 border border-slate-800 hover:border-emerald-500/40 hover:bg-slate-800/60 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/5 transition-all duration-200 group flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
