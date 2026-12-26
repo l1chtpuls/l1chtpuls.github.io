@@ -1,6 +1,6 @@
 # l1chtpuls.github.io
 
-Personal blog, portfolio, and interactive web experiments by **Phạm Huy Hùng (`l1chtpuls`)**, hosted on GitHub Pages at **https://l1chtpuls.github.io/**.
+Personal blog, portfolio, and interactive web experiments by **`l1chtpuls`**, hosted on GitHub Pages at **https://l1chtpuls.github.io/**.
 
 ## Features
 

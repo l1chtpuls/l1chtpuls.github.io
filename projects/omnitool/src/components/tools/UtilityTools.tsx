@@ -704,7 +704,7 @@ export const ColorPickerTool: React.FC = () => {
 
 // 11. JSON FORMATTER & VALIDATOR
 export const JsonFormatterTool: React.FC = () => {
-  const [inputJson, setInputJson] = useState('{"name":"Omni Tool","tools":48,"author":"Hung Pham","active":true,"categories":["screen","keyboard","mouse","audio","camera","device","browser","utilities"]}');
+  const [inputJson, setInputJson] = useState('{"name":"Omni Tool","tools":50,"author":"l1chtpuls","active":true,"categories":["screen","keyboard","mouse","audio","camera","device","browser","utilities"]}');
   const [error, setError] = useState<string | null>(null);
 
   const formatJson = () => {

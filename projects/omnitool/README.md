@@ -1,4 +1,4 @@
-# Omni Tool - 50 Công Cụ Kiểm Tra Thiết Bị & Tiện Ích Trực Tuyến by Hung Pham
+# Omni Tool - 50 Công Cụ Kiểm Tra Thiết Bị & Tiện Ích Trực Tuyến by l1chtpuls
 
 Website kiểm tra thiết bị, màn hình, bàn phím (có Numpad), chuột, âm thanh, camera, hệ thống và bộ tiện ích trực tuyến với đầy đủ **50 công cụ**, xây dựng trên nền tảng **React 18 + Vite + Tailwind CSS + Lucide Icons**. Hoàn toàn không cần thiết bị tay cầm ngoại vi.
 
