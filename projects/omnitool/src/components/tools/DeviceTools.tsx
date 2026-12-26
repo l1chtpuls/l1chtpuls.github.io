@@ -428,7 +428,7 @@ export const DeviceInfoTool: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* CPU Cores */}
-          <div className="p-5 rounded-2xl bg-[#090e1a] border border-slate-800 space-y-2">
+          <div className="om-card p-5 rounded-2xl bg-[#090e1a] border border-slate-800 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all space-y-2">
             <span className="text-xs text-slate-400 block">Số nhân / Luồng CPU</span>
             <div className="text-3xl font-black font-mono text-emerald-400">
               {cores} <span className="text-sm font-normal text-slate-400">luồng (threads)</span>
@@ -443,7 +443,7 @@ export const DeviceInfoTool: React.FC = () => {
           </div>
 
           {/* RAM */}
-          <div className="p-5 rounded-2xl bg-[#090e1a] border border-slate-800 space-y-2">
+          <div className="om-card p-5 rounded-2xl bg-[#090e1a] border border-slate-800 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all space-y-2">
             <span className="text-xs text-slate-400 block">Bộ nhớ RAM thiết bị</span>
             <div className="text-3xl font-black font-mono text-cyan-400">
               {memory}
@@ -454,7 +454,7 @@ export const DeviceInfoTool: React.FC = () => {
           </div>
 
           {/* Screen Refresh Rate (Hz) - Thay thế Pin để luôn chuẩn xác trên mọi thiết bị */}
-          <div className="p-5 rounded-2xl bg-[#090e1a] border border-slate-800 space-y-2 flex flex-col justify-between">
+          <div className="om-card p-5 rounded-2xl bg-[#090e1a] border border-slate-800 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all space-y-2 flex flex-col justify-between">
             <div>
               <span className="text-xs text-slate-400 block">Tần số quét màn hình</span>
               <div className="mt-1 flex items-baseline gap-2">
@@ -478,7 +478,7 @@ export const DeviceInfoTool: React.FC = () => {
           </div>
 
           {/* Touch & Pointer */}
-          <div className="p-5 rounded-2xl bg-[#090e1a] border border-slate-800 space-y-2">
+          <div className="om-card p-5 rounded-2xl bg-[#090e1a] border border-slate-800 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all space-y-2">
             <span className="text-xs text-slate-400 block">Khả năng con trỏ &amp; Cảm ứng</span>
             <div className="text-xl font-bold text-white">
               {isTouchDevice ? `Cảm ứng (${touchPoints} điểm)` : 'Chuột / Trackpad'}
@@ -499,36 +499,36 @@ export const DeviceInfoTool: React.FC = () => {
         </h3>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          <div className="p-4 rounded-xl bg-[#090e1a] border border-slate-800 text-center">
+          <div className="om-card p-4 rounded-xl bg-[#090e1a] border border-slate-800 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all text-center">
             <span className="text-[11px] text-slate-400 block">Độ phân giải màn hình</span>
             <p className="font-mono font-bold text-white text-base mt-1">{screenMetrics.width} × {screenMetrics.height}</p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#090e1a] border border-slate-800 text-center">
+          <div className="om-card p-4 rounded-xl bg-[#090e1a] border border-slate-800 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all text-center">
             <span className="text-[11px] text-slate-400 block">Độ phân giải vật lý</span>
             <p className="font-mono font-bold text-emerald-400 text-base mt-1">
               {Math.round(screenMetrics.width * screenMetrics.dpr)} × {Math.round(screenMetrics.height * screenMetrics.dpr)}
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#090e1a] border border-slate-800 text-center">
+          <div className="om-card p-4 rounded-xl bg-[#090e1a] border border-slate-800 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all text-center">
             <span className="text-[11px] text-slate-400 block">Tỉ lệ DPR</span>
             <p className="font-mono font-bold text-cyan-400 text-base mt-1">{screenMetrics.dpr}x</p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#090e1a] border border-slate-800 text-center">
+          <div className="om-card p-4 rounded-xl bg-[#090e1a] border border-slate-800 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all text-center">
             <span className="text-[11px] text-slate-400 block">Độ sâu màu</span>
             <p className="font-mono font-bold text-white text-base mt-1">{screenMetrics.colorDepth}-bit</p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#090e1a] border border-slate-800 text-center">
+          <div className="om-card p-4 rounded-xl bg-[#090e1a] border border-slate-800 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all text-center">
             <span className="text-[11px] text-slate-400 block">Hỗ trợ HDR</span>
             <p className={`font-mono font-bold text-base mt-1 ${screenMetrics.isHdr ? 'text-emerald-400' : 'text-slate-500'}`}>
               {screenMetrics.isHdr ? 'CÓ (High DR)' : 'SDR (Tiêu chuẩn)'}
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#090e1a] border border-slate-800 text-center">
+          <div className="om-card p-4 rounded-xl bg-[#090e1a] border border-slate-800 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all text-center">
             <span className="text-[11px] text-slate-400 block">Dải màu rộng P3</span>
             <p className={`font-mono font-bold text-base mt-1 ${screenMetrics.isP3 ? 'text-emerald-400' : 'text-slate-500'}`}>
               {screenMetrics.isP3 ? 'DCI-P3 (Rộng)' : 'sRGB'}
@@ -552,7 +552,7 @@ export const DeviceInfoTool: React.FC = () => {
         </div>
 
         {/* Top Info Banner on Network Status */}
-        <div className="p-4 rounded-2xl bg-[#090e1a] border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="om-card p-4 rounded-2xl bg-[#090e1a] border border-slate-800 hover:border-emerald-500/40 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="font-bold text-white text-base">{netClass.title}</span>
