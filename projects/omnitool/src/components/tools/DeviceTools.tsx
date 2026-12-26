@@ -10,6 +10,60 @@ import {
 export const DeviceInfoTool: React.FC = () => {
   const [copiedUa, setCopiedUa] = useState(false);
   const [refreshRate, setRefreshRate] = useState<number | null>(null);
+  const [clientHints, setClientHints] = useState<{
+    supported: boolean;
+    model: string;
+    platform: string;
+    platformVersion: string;
+    architecture: string;
+    bitness: string;
+    osLabel: string;
+  }>({
+    supported: false,
+    model: '',
+    platform: '',
+    platformVersion: '',
+    architecture: '',
+    bitness: '',
+    osLabel: ''
+  });
+
+  useEffect(() => {
+    const uaData = typeof navigator !== 'undefined' ? (navigator as any).userAgentData : null;
+    if (!uaData || typeof uaData.getHighEntropyValues !== 'function') return;
+
+    let cancelled = false;
+    uaData
+      .getHighEntropyValues(['model', 'platform', 'platformVersion', 'architecture', 'bitness'])
+      .then((values: any) => {
+        if (cancelled || !values) return;
+        const platform = String(values.platform || uaData.platform || '');
+        const pv = String(values.platformVersion || '');
+        let osLabel = platform;
+        if (platform === 'Windows' && pv) {
+          const major = parseInt(pv.split('.')[0], 10);
+          if (!Number.isNaN(major)) {
+            osLabel = major >= 13 ? 'Windows 11' : major >= 1 ? 'Windows 10' : 'Windows';
+          }
+        } else if (platform && pv) {
+          osLabel = `${platform} ${pv}`;
+        }
+        setClientHints({
+          supported: true,
+          model: String(values.model || ''),
+          platform,
+          platformVersion: pv,
+          architecture: String(values.architecture || ''),
+          bitness: String(values.bitness || ''),
+          osLabel
+        });
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const navConn = typeof navigator !== 'undefined' ? ((navigator as any).connection || (navigator as any).mozConnection || (navigator as any).webkitConnection) : null;
 
@@ -290,7 +344,7 @@ export const DeviceInfoTool: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* 1. USER-AGENT HERO CARD (1-CLICK COPY & BREAKDOWN) */}
-      <div className="p-6 rounded-2xl bg-gradient-to-br from-[#0c1322] via-[#090e1a] to-[#070b14] border border-slate-800 shadow-xl space-y-4">
+      <div className="om-hero p-6 rounded-3xl bg-gradient-to-br from-[#0c1322] via-[#090e1a] to-[#070b14] border border-slate-800 shadow-xl space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-slate-300 font-semibold text-sm">
             <Terminal className="w-4 h-4 text-emerald-400" />
@@ -304,6 +358,36 @@ export const DeviceInfoTool: React.FC = () => {
             {copiedUa ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copiedUa ? 'Đã sao chép UA' : 'Sao chép User-Agent'}</span>
           </button>
+        </div>
+
+        {/* Client Hints Model / OS Breakdown */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+            <span className="text-[11px] text-slate-400 block">Dòng máy / Model</span>
+            <p className="font-mono font-bold text-sm text-emerald-400 mt-0.5 truncate">
+              {clientHints.model
+                ? clientHints.model
+                : isIOS
+                ? 'Apple iPhone / iPad (iOS chặn model)'
+                : clientHints.supported
+                ? 'Bị trình duyệt ẩn (PC / Desktop)'
+                : deviceTypeLabel}
+            </p>
+          </div>
+          <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+            <span className="text-[11px] text-slate-400 block">Hệ điều hành (Client Hints)</span>
+            <p className="font-mono font-bold text-sm text-white mt-0.5 truncate">
+              {clientHints.osLabel || uaParsed.os}
+            </p>
+          </div>
+          <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+            <span className="text-[11px] text-slate-400 block">Kiến trúc CPU</span>
+            <p className="font-mono font-bold text-sm text-cyan-400 mt-0.5 truncate">
+              {clientHints.architecture
+                ? `${clientHints.architecture}${clientHints.bitness ? ` (${clientHints.bitness}-bit)` : ''}`
+                : uaParsed.arch}
+            </p>
+          </div>
         </div>
 
         {/* User Agent Raw String Box */}
