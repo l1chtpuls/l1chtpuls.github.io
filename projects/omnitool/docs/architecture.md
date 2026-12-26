@@ -17,14 +17,9 @@ Tài liệu này giúp lập trình viên hiểu nhanh cấu trúc mã nguồn c
 ## 2. Cấu trúc thư mục chính
 
 ```text
-omnitool/
-├── .github/workflows/
-│   ├── ci.yml                # Kiểm tra tsc + vite build cho Pull Request
-│   └── deploy.yml            # Dual deploy lên GitHub Actions Pages & nhánh gh-pages
+projects/omnitool/
 ├── docs/                     # Tài liệu kỹ thuật (đồng bộ cùng git repo)
 ├── public/
-│   ├── 404.html              # Tự động chuẩn hóa URL trực tiếp về dạng HashRouter (#/)
-│   ├── CNAME                 # Tên miền riêng (omni.h.ap.vn), tự copy vào dist/ khi build
 │   └── favicon.svg           # Icon tab trình duyệt đồng bộ với BrandLogo
 ├── src/
 │   ├── components/

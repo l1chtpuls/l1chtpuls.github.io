@@ -25,6 +25,12 @@ export const Footer: React.FC = () => {
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <span>Không lưu dữ liệu · Xử lý cục bộ</span>
           </div>
+          <a
+            href="../index.html"
+            className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-emerald-400 transition-colors pt-1"
+          >
+            &larr; Quay lại danh sách Projects
+          </a>
         </div>
 
         <div className="md:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-4">

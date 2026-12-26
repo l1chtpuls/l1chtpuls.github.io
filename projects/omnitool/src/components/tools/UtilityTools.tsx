@@ -158,7 +158,7 @@ export const PercentageTool: React.FC = () => {
 
 // 3. WORD COUNTER
 export const WordCounterTool: React.FC = () => {
-  const [text, setText] = useState('Omni Tool cung cấp 48 công cụ kiểm tra thiết bị trực tuyến.');
+  const [text, setText] = useState('Omni Tool cung cấp 50 công cụ kiểm tra thiết bị trực tuyến.');
 
   const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
   const charsWithSpaces = text.length;
