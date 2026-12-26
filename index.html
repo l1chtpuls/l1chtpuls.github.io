@@ -12,14 +12,38 @@
   <header id="site-header"></header>
 
   <main class="container">
-    <section class="hero">
+    <section class="hero hero--home">
+      <span class="hero-badge" data-i18n="home.badge">● Personal Lab &middot; GitHub Pages</span>
       <h1 data-i18n="home.title">Hi, I'm l1chtpuls</h1>
       <p data-i18n="home.desc">
         Personal blog, technical notes, and small interactive web experiments hosted on GitHub Pages.
       </p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="./projects/index.html" data-i18n="home.ctaProjects">Explore Projects &rarr;</a>
+        <a class="btn" href="./blog/index.html" data-i18n="home.ctaBlog">Read Blog</a>
+        <a class="btn" href="https://github.com/l1chtpuls" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+      </div>
+      <div class="hero-stats" aria-label="Site highlights">
+        <div class="stat">
+          <strong>6</strong>
+          <span data-i18n="home.statApps">Integrated Apps</span>
+        </div>
+        <div class="stat">
+          <strong>50</strong>
+          <span data-i18n="home.statTools">OmniTool Utilities</span>
+        </div>
+        <div class="stat">
+          <strong>VI / EN</strong>
+          <span data-i18n="home.statLang">Bilingual UI</span>
+        </div>
+        <div class="stat">
+          <strong>☀ / ☾</strong>
+          <span data-i18n="home.statTheme">Synced Theme</span>
+        </div>
+      </div>
     </section>
 
-    <section aria-labelledby="recent-posts-heading" style="margin-bottom: 40px;">
+    <section aria-labelledby="recent-posts-heading" style="margin-bottom: 44px;">
       <div class="section-header">
         <h2 id="recent-posts-heading" data-i18n="home.recent">Recent Posts</h2>
         <a href="./blog/index.html" data-i18n="home.viewAll">View all &rarr;</a>
@@ -33,68 +57,77 @@
         <a href="./projects/index.html" data-i18n="home.viewAll">View all &rarr;</a>
       </div>
       <div class="grid">
-        <a class="card" href="./projects/periodic-table/index.html">
-          <h3 class="card-title" data-i18n="proj.pt.title">Periodic Table of Elements</h3>
-          <p class="card-desc" data-i18n="proj.pt.desc">
-            Interactive dark-neon periodic table with Bohr orbital animations, category filters, and instant search.
-          </p>
-          <span class="meta">HTML &middot; CSS &middot; Vanilla JS</span>
-        </a>
-        <a class="card" href="./projects/lunar-new-year/index.html">
-          <h3 class="card-title" data-i18n="proj.lny.title">Lunar New Year Countdown</h3>
-          <p class="card-desc" data-i18n="proj.lny.desc">
-            Tet countdown with falling sakura petals, interactive fireworks canvas, and celebration music.
-          </p>
-          <span class="meta">HTML &middot; CSS &middot; Canvas &middot; Audio</span>
-        </a>
-        <a class="card" href="./projects/new-year/index.html">
-          <h3 class="card-title" data-i18n="proj.ny.title">New Year Countdown</h3>
-          <p class="card-desc" data-i18n="proj.ny.desc">
-            New Year countdown with interactive fireworks over Hanoi by night and year progress tracker.
-          </p>
-          <span class="meta">HTML &middot; CSS &middot; Canvas &middot; Audio</span>
-        </a>
-        <a class="card" href="./projects/amlichvn/index.html">
-          <h3 class="card-title" data-i18n="proj.al.title">Âm Lịch Việt Nam (AmLichVN)</h3>
-          <p class="card-desc" data-i18n="proj.al.desc">
-            Vietnamese Lunar Calendar with month/year view, solar-lunar converter, holidays, and reminders.
-          </p>
-          <span class="meta">HTML &middot; CSS &middot; Vanilla JS</span>
-        </a>
-        <a class="card" href="./projects/lovedays/index.html">
-          <h3 class="card-title" data-i18n="proj.love.title">Love Days</h3>
-          <p class="card-desc" data-i18n="proj.love.desc">
-            Romantic love-day counter with starry night/day canvas, daily quotes, and background music.
-          </p>
-          <span class="meta">HTML &middot; CSS &middot; Canvas &middot; Audio</span>
-        </a>
         <a class="card" href="./projects/omnitool/index.html">
+          <span class="card-icon" aria-hidden="true">🧰</span>
           <h3 class="card-title" data-i18n="proj.omni.title">OmniTool (50-in-1)</h3>
           <p class="card-desc" data-i18n="proj.omni.desc">
             All-in-one device testing &amp; utility toolkit with 50 browser-based tools built with React and Vite.
           </p>
-          <span class="meta">React &middot; TypeScript &middot; Vite</span>
+          <span class="meta">React &middot; TypeScript &middot; Vite <span class="card-arrow">&rarr;</span></span>
+        </a>
+        <a class="card" href="./projects/periodic-table/index.html">
+          <span class="card-icon" aria-hidden="true">⚛️</span>
+          <h3 class="card-title" data-i18n="proj.pt.title">Periodic Table of Elements</h3>
+          <p class="card-desc" data-i18n="proj.pt.desc">
+            Interactive dark-neon periodic table with Bohr orbital animations, category filters, and instant search.
+          </p>
+          <span class="meta">HTML &middot; CSS &middot; Vanilla JS <span class="card-arrow">&rarr;</span></span>
+        </a>
+        <a class="card" href="./projects/amlichvn/index.html">
+          <span class="card-icon" aria-hidden="true">📅</span>
+          <h3 class="card-title" data-i18n="proj.al.title">Âm Lịch Việt Nam (AmLichVN)</h3>
+          <p class="card-desc" data-i18n="proj.al.desc">
+            Vietnamese Lunar Calendar with month/year view, solar-lunar converter, holidays, and reminders.
+          </p>
+          <span class="meta">HTML &middot; CSS &middot; Vanilla JS <span class="card-arrow">&rarr;</span></span>
+        </a>
+        <a class="card" href="./projects/lunar-new-year/index.html">
+          <span class="card-icon" aria-hidden="true">🌸</span>
+          <h3 class="card-title" data-i18n="proj.lny.title">Lunar New Year Countdown</h3>
+          <p class="card-desc" data-i18n="proj.lny.desc">
+            Tet countdown with falling sakura petals, interactive fireworks canvas, and celebration music.
+          </p>
+          <span class="meta">HTML &middot; CSS &middot; Canvas &middot; Audio <span class="card-arrow">&rarr;</span></span>
+        </a>
+        <a class="card" href="./projects/new-year/index.html">
+          <span class="card-icon" aria-hidden="true">🎆</span>
+          <h3 class="card-title" data-i18n="proj.ny.title">New Year Countdown</h3>
+          <p class="card-desc" data-i18n="proj.ny.desc">
+            New Year countdown with interactive fireworks over Hanoi by night and year progress tracker.
+          </p>
+          <span class="meta">HTML &middot; CSS &middot; Canvas &middot; Audio <span class="card-arrow">&rarr;</span></span>
+        </a>
+        <a class="card" href="./projects/lovedays/index.html">
+          <span class="card-icon" aria-hidden="true">💖</span>
+          <h3 class="card-title" data-i18n="proj.love.title">Love Days</h3>
+          <p class="card-desc" data-i18n="proj.love.desc">
+            Romantic love-day counter with starry night/day canvas, daily quotes, and background music.
+          </p>
+          <span class="meta">HTML &middot; CSS &middot; Canvas &middot; Audio <span class="card-arrow">&rarr;</span></span>
         </a>
         <a class="card" href="https://2fa.hungpham.eu.org/" target="_blank" rel="noopener noreferrer">
+          <span class="card-icon" aria-hidden="true">🔐</span>
           <h3 class="card-title" data-i18n="proj.2fa.title">2FA Authenticator</h3>
           <p class="card-desc" data-i18n="proj.2fa.desc">
             Browser-based TOTP two-factor authentication code generator.
           </p>
-          <span class="meta">Web App &middot; 2FA &nearr;</span>
+          <span class="meta">Web App &middot; 2FA <span class="card-arrow">&nearr;</span></span>
         </a>
         <a class="card" href="https://coco-team.cloudns.org/" target="_blank" rel="noopener noreferrer">
+          <span class="card-icon" aria-hidden="true">🔎</span>
           <h3 class="card-title" data-i18n="proj.coco.title">CoCo Team (Conan Confession)</h3>
           <p class="card-desc" data-i18n="proj.coco.desc">
             Community portal for Conan Confession Team with submission guidelines and confession rules.
           </p>
-          <span class="meta">Web &middot; Community &nearr;</span>
+          <span class="meta">Web &middot; Community <span class="card-arrow">&nearr;</span></span>
         </a>
         <a class="card" href="https://whois.hungph.int.eu.org/" target="_blank" rel="noopener noreferrer">
+          <span class="card-icon" aria-hidden="true">🌐</span>
           <h3 class="card-title" data-i18n="proj.whois.title">Global WHOIS Lookup</h3>
           <p class="card-desc" data-i18n="proj.whois.desc">
             Look up global domain registration details, DNS records, and IP information.
           </p>
-          <span class="meta">WHOIS &middot; Domain &middot; IP &nearr;</span>
+          <span class="meta">WHOIS &middot; Domain &middot; IP <span class="card-arrow">&nearr;</span></span>
         </a>
       </div>
     </section>
