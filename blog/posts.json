@@ -6,13 +6,5 @@
     "tags": ["github-pages", "web", "omnitool", "security"],
     "summary": "Cách mình tích hợp OmniTool vào subpath, giảm 96% dung lượng icon, đồng bộ Light/Dark toàn site và xử lý cảnh báo CodeQL.",
     "file": "xay-dung-l1chtpuls-github-io.md"
-  },
-  {
-    "slug": "hello-world",
-    "title": "Hello World: Static Blog with Markdown",
-    "date": "2026-12-01",
-    "tags": ["meta", "github-pages"],
-    "summary": "How this zero-build Markdown blog works on GitHub Pages.",
-    "file": "hello-world.md"
   }
 ]
