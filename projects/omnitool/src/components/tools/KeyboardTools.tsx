@@ -537,7 +537,7 @@ export const KeyboardTesterTool: React.FC = () => {
                 layoutMode === 'full' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300 hover:text-white'
               }`}
             >
-              Full 100% (Dell / Desktop)
+              Full 100% (Desktop)
             </button>
             <button
               onClick={() => setLayoutMode('tkl')}
@@ -623,15 +623,12 @@ export const KeyboardTesterTool: React.FC = () => {
             </div>
           )}
 
-          {/* Numpad Cluster (HỖ TRỢ NÚT MEDIA TRÊN DELL PRECISION M4800) */}
+          {/* Numpad Cluster */}
           {(layoutMode === 'full' || layoutMode === 'numpad') && (
             <div className="space-y-1.5 border-l border-slate-800/80 pl-4">
               <div className="flex items-center justify-between mb-1">
                 <span className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">
-                  Numpad &amp; Nút Media Dell
-                </span>
-                <span className="text-[9px] px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-400 font-mono font-bold border border-emerald-500/20">
-                  DELL M4800
+                  Numpad &amp; Media
                 </span>
               </div>
               {NUMPAD_ROWS.map((row, rIdx) => (
