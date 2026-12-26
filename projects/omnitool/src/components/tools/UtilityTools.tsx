@@ -307,8 +307,26 @@ export const TextCleanerTool: React.FC = () => {
   };
 
   const removeHtml = () => {
-    const doc = new DOMParser().parseFromString(text, 'text/html');
-    setText(doc.body.textContent ?? '');
+    let result = '';
+    let inTag = false;
+    let quote: string | null = null;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (inTag) {
+        if (quote) {
+          if (ch === quote) quote = null;
+        } else if (ch === '"' || ch === "'") {
+          quote = ch;
+        } else if (ch === '>') {
+          inTag = false;
+        }
+      } else if (ch === '<') {
+        inTag = true;
+      } else {
+        result += ch;
+      }
+    }
+    setText(result);
   };
 
   return (
