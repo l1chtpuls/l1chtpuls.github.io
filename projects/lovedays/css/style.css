@@ -83,7 +83,13 @@ body {
   position: relative;
   overflow-x: hidden;
   padding: 16px;
-  transition: background 0.6s ease, color 0.4s ease;
+  transition: background 0.5s ease, color 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
 }
 
 /* Background canvas hiệu ứng hạt sao / trái tim */

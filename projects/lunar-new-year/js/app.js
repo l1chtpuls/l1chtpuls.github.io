@@ -38,7 +38,7 @@
   const audioPool = Array.from({ length: AUDIO_POOL_SIZE }, () => {
     const a = new Audio("./assets/audio/bum.mp3");
     a.volume = 0.2;
-    a.preload = "auto";
+    a.preload = "none";
     return a;
   });
   let audioIndex = 0;

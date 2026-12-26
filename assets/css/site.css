@@ -983,6 +983,7 @@ main.container {
   border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
   border-radius: 50%;
   animation: spin 18s linear infinite;
+  will-change: transform;
   pointer-events: none;
 }
 

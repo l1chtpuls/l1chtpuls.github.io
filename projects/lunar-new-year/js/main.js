@@ -69,9 +69,9 @@
   const ONE_DAY = 24 * ONE_HR;
 
   const countdownAudio = new Audio("./assets/audio/countdownsound.mp3");
-  countdownAudio.preload = "auto";
+  countdownAudio.preload = "none";
   const newYearAudio = new Audio("./assets/audio/happy_new_year.mp3");
-  newYearAudio.preload = "auto";
+  newYearAudio.preload = "none";
   newYearAudio.loop = true;
 
   let soundEnabled = false;
