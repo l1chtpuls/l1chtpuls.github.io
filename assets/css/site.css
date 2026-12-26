@@ -34,6 +34,12 @@
 
 html {
   color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 body {
@@ -259,6 +265,10 @@ main.container {
   margin: 0 0 10px;
   font-size: clamp(1.7rem, 4vw, 2.3rem);
   line-height: 1.2;
+  background: linear-gradient(120deg, var(--text) 15%, var(--accent) 65%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero p {
@@ -300,13 +310,14 @@ main.container {
   border: 1px solid var(--border);
   border-radius: 12px;
   color: inherit;
-  transition: border-color 150ms, background-color 150ms, transform 150ms;
+  transition: border-color 150ms, background-color 150ms, transform 150ms, box-shadow 150ms;
 }
 
 .card:hover {
   background: var(--surface-hover);
   border-color: var(--accent);
   transform: translateY(-2px);
+  box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--accent) 45%, transparent);
   text-decoration: none;
 }
 
@@ -370,6 +381,7 @@ main.container {
 }
 
 .tag {
+  font-family: inherit;
   font-size: 0.76rem;
   color: var(--accent-2);
   border: 1px solid color-mix(in srgb, var(--accent-2) 40%, transparent);
@@ -377,8 +389,10 @@ main.container {
   padding: 2px 8px;
   border-radius: 999px;
   cursor: pointer;
+  transition: background-color 150ms, border-color 150ms;
 }
 
+.tag:hover,
 .tag.active {
   background: color-mix(in srgb, var(--accent-2) 25%, transparent);
   border-color: var(--accent-2);

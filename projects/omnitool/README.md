@@ -94,7 +94,7 @@ Thư mục sản phẩm xuất ra tại `dist/`.
 
 - [Kiến trúc & Hướng dẫn thêm công cụ mới](docs/architecture.md)
 - [Ghi chú kỹ thuật Keyboard Tester (Fn, Dell M4800, TKL)](docs/keyboard-notes.md)
-- [Hướng dẫn triển khai GitHub Pages & Custom Domain](docs/deployment.md)
+- [Hướng dẫn triển khai GitHub Pages](docs/deployment.md)
 
 ---
 

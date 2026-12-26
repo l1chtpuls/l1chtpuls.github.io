@@ -85,12 +85,21 @@
             ${p.summary ? `<p class="card-desc" style="margin-top: 6px;">${escapeHtml(p.summary)}</p>` : ""}
             ${
               p.tags && p.tags.length
-                ? `<div class="tags">${p.tags.map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join("")}</div>`
+                ? `<div class="tags">${p.tags.map((t) => `<button type="button" class="tag${activeTag === t ? " active" : ""}" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join("")}</div>`
                 : ""
             }
           </li>`
         )
         .join("");
+
+      listEl.querySelectorAll("button.tag[data-tag]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tag = btn.getAttribute("data-tag");
+          activeTag = activeTag === tag ? null : tag;
+          renderTags();
+          render();
+        });
+      });
     };
 
     const renderTags = () => {

@@ -39,7 +39,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-1.5 text-xs">
               <li><Link to="/screen" className="hover:text-emerald-400 transition-colors">Màn hình (11 tools)</Link></li>
               <li><Link to="/keyboard" className="hover:text-emerald-400 transition-colors">Bàn phím (5 tools)</Link></li>
-              <li><Link to="/mouse" className="hover:text-emerald-400 transition-colors">Chuột (7 tools)</Link></li>
+              <li><Link to="/mouse" className="hover:text-emerald-400 transition-colors">Chuột (8 tools)</Link></li>
               <li><Link to="/audio" className="hover:text-emerald-400 transition-colors">Âm thanh & Mic (5 tools)</Link></li>
               <li><Link to="/camera" className="hover:text-emerald-400 transition-colors">Webcam (3 tools)</Link></li>
             </ul>
@@ -60,7 +60,7 @@ export const Footer: React.FC = () => {
               <li><Link to="/utilities/color-picker" className="hover:text-emerald-400 transition-colors">Bảng chọn mã màu HEX/RGB</Link></li>
               <li><Link to="/utilities/json-formatter" className="hover:text-emerald-400 transition-colors">Định dạng & Test JSON</Link></li>
               <li><Link to="/utilities/number-to-words" className="hover:text-emerald-400 transition-colors">Số thành chữ tiếng Việt</Link></li>
-              <li><Link to="/utilities" className="hover:text-emerald-400 transition-colors">Tất cả tiện ích (11)</Link></li>
+              <li><Link to="/utilities" className="hover:text-emerald-400 transition-colors">Tất cả tiện ích (12)</Link></li>
             </ul>
           </div>
         </div>
