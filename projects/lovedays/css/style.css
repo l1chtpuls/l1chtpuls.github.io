@@ -104,9 +104,11 @@ body {
   width: 100%;
   max-width: 680px;
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
 :focus-visible {
@@ -181,16 +183,43 @@ body.night-mode .icon-moon {
 .glass-card {
   width: 100%;
   background: var(--card-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--card-border);
-  border-radius: 24px;
-  box-shadow: var(--shadow-md);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.4s ease, border-color 0.4s ease;
+  border-radius: 26px;
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  animation: cardRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.4s ease, border-color 0.4s ease;
+}
+
+body.night-mode .glass-card {
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .glass-card:hover {
-  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+body.night-mode .glass-card:hover {
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card {
+    animation: none;
+  }
 }
 
 /* Header */
@@ -200,41 +229,59 @@ body.night-mode .icon-moon {
 
 .title {
   font-family: "Dancing Script", cursive;
-  font-size: 3.2rem;
+  font-size: clamp(2.8rem, 7vw, 3.6rem);
   font-weight: 700;
-  color: var(--primary-color);
+  background: linear-gradient(120deg, var(--primary-color) 0%, #c084fc 55%, var(--heart-color) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   letter-spacing: 2px;
-  text-shadow: 0 2px 12px rgba(236, 64, 122, 0.3);
-  margin-bottom: 2px;
+  filter: drop-shadow(0 4px 16px rgba(236, 64, 122, 0.25));
+  margin-bottom: 4px;
 }
 
 .subtitle {
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   color: var(--text-muted);
   font-weight: 500;
 }
 
 /* Clock Card - Đồng hồ đếm ngày */
 #clock-card {
-  padding: 26px 20px;
+  position: relative;
+  overflow: hidden;
+  padding: 30px 22px 26px;
   text-align: center;
 }
 
+#clock-card::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto;
+  height: 180px;
+  background: radial-gradient(ellipse at center, rgba(236, 64, 122, 0.18), transparent 70%);
+  pointer-events: none;
+}
+
 .days-container {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .days-number {
-  font-size: 3.8rem;
-  font-weight: 700;
-  color: var(--primary-color);
-  line-height: 1.1;
+  font-size: clamp(3.4rem, 11vw, 4.4rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-pink) 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.06;
   font-feature-settings: "tnum";
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 4px 18px rgba(236, 64, 122, 0.3);
+  filter: drop-shadow(0 6px 20px rgba(236, 64, 122, 0.28));
 }
 
 .days-text {
