@@ -13,27 +13,77 @@
 
   <main class="container">
     <section class="about-hero">
-      <img class="about-avatar" src="../assets/img/logo.svg" alt="l1chtpuls logo" width="72" height="72" />
-      <div>
+      <div class="about-avatar-wrap">
+        <img class="about-avatar" src="../assets/img/logo.svg" alt="l1chtpuls logo" width="84" height="84" />
+      </div>
+      <div class="about-hero-body">
+        <span class="hero-badge">@l1chtpuls &middot; GitHub Pages</span>
         <h1 data-i18n="about.title">About Me</h1>
         <p data-i18n="about.subtitle">
           I'm l1chtpuls — I enjoy building lightweight web tools, interactive experiments, and sharing technical notes.
         </p>
+        <div class="about-links" style="margin-top: 16px;">
+          <a class="btn btn--primary" href="../projects/index.html" data-i18n="home.ctaProjects">Explore Projects &rarr;</a>
+          <a class="btn" href="https://github.com/l1chtpuls" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+        </div>
       </div>
     </section>
 
     <section class="about-grid" aria-label="About details">
       <div class="about-card">
+        <span class="card-icon" aria-hidden="true">🛠️</span>
         <h2 data-i18n="about.buildTitle">What I Build</h2>
         <p data-i18n="about.buildDesc">
-          Practical, fast, zero-bloat web apps: from the Vietnamese Lunar Calendar (AmLichVN) and Periodic Table explorer to festive countdowns.
+          Practical, fast, zero-bloat web apps: from OmniTool (50-in-1), AmLichVN, and Periodic Table to festive countdowns and Love Days.
         </p>
       </div>
       <div class="about-card">
+        <span class="card-icon" aria-hidden="true">⚡</span>
         <h2 data-i18n="about.stackTitle">Approach &amp; Stack</h2>
         <p data-i18n="about.stackDesc">
-          Clean HTML, modern CSS, and vanilla JavaScript — focused on responsiveness, accessibility, and simplicity without heavy dependencies.
+          Clean HTML, modern CSS, vanilla JS, plus React/TypeScript/Vite where needed — focused on speed, accessibility, and simplicity.
         </p>
+        <div class="skill-chips" aria-label="Tech stack">
+          <span class="skill-chip">HTML5</span>
+          <span class="skill-chip">CSS3</span>
+          <span class="skill-chip">JavaScript</span>
+          <span class="skill-chip">TypeScript</span>
+          <span class="skill-chip">React</span>
+          <span class="skill-chip">Vite</span>
+          <span class="skill-chip">Tailwind CSS</span>
+          <span class="skill-chip">GitHub Actions</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-card" style="margin-bottom: 20px;">
+      <h2 data-i18n="about.featuredTitle">Featured Works</h2>
+      <p data-i18n="about.featuredDesc">Quick links to the most active projects hosted right inside this site.</p>
+      <div class="about-featured">
+        <a class="about-mini-card" href="../projects/omnitool/index.html">
+          <span aria-hidden="true">🧰</span>
+          <div>
+            <strong>OmniTool (50-in-1)</strong>
+            <span data-i18n="about.featOmni">50 device diagnostics &amp; daily utilities</span>
+          </div>
+          <span class="card-arrow">&rarr;</span>
+        </a>
+        <a class="about-mini-card" href="../projects/amlichvn/index.html">
+          <span aria-hidden="true">📅</span>
+          <div>
+            <strong>Âm Lịch Việt Nam</strong>
+            <span data-i18n="about.featAl">Lunar calendar, converter &amp; reminders</span>
+          </div>
+          <span class="card-arrow">&rarr;</span>
+        </a>
+        <a class="about-mini-card" href="../projects/periodic-table/index.html">
+          <span aria-hidden="true">⚛️</span>
+          <div>
+            <strong>Periodic Table</strong>
+            <span data-i18n="about.featPt">Interactive Bohr orbitals &amp; filters</span>
+          </div>
+          <span class="card-arrow">&rarr;</span>
+        </a>
       </div>
     </section>
 
@@ -41,7 +91,7 @@
       <h2 data-i18n="about.connectTitle">Explore &amp; Connect</h2>
       <p data-i18n="about.connectDesc">Check out my repositories on GitHub, read my notes, or try the interactive projects.</p>
       <div class="about-links">
-        <a class="about-btn" href="https://github.com/l1chtpuls" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="about-btn" href="https://github.com/l1chtpuls" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
         <a class="about-btn" href="../blog/index.html" data-i18n="nav.blog">Blog</a>
         <a class="about-btn" href="../projects/index.html" data-i18n="nav.projects">Projects</a>
       </div>
