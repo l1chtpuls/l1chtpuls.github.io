@@ -102,8 +102,21 @@ html:not(.dark) .to-teal-300 {
 html:not(.dark) .hover\:text-white:hover {
   color: #0f172a !important;
 }
-html:not(.dark) .bg-emerald-500.text-slate-950 {
+html:not(.dark) .bg-emerald-500.text-slate-950,
+html:not(.dark) .bg-emerald-500.text-white,
+html:not(.dark) .bg-emerald-600.text-white,
+html:not(.dark) .bg-blue-500.text-white,
+html:not(.dark) .bg-blue-600.text-white,
+html:not(.dark) .bg-red-500.text-white,
+html:not(.dark) .bg-red-600.text-white,
+html:not(.dark) .bg-rose-500.text-white,
+html:not(.dark) .bg-indigo-600.text-white,
+html:not(.dark) .bg-cyan-600.text-white {
   color: #ffffff !important;
+}
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder {
+  color: #64748b !important;
 }
 html:not(.dark) ::-webkit-scrollbar-track {
   background: #f1f5f9;
