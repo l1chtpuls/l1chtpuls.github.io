@@ -24,7 +24,7 @@ export const BrowserCompatibilityTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+      <div className="om-card p-6 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between">
         <div>
           <h3 className="text-lg font-bold text-white">Khả năng tương thích Web APIs</h3>
           <p className="text-xs text-slate-400 mt-1">Trình duyệt của bạn hỗ trợ các công nghệ web hiện đại sau:</p>
@@ -76,7 +76,7 @@ export const BrowserStorageTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center space-y-4">
+      <div className="om-card p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center space-y-4">
         <Database className="w-12 h-12 text-emerald-400 mx-auto" />
         <h3 className="text-xl font-bold text-white">Dung lượng bộ nhớ lưu trữ trình duyệt</h3>
 
@@ -127,7 +127,7 @@ export const BrowserFullscreenTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="p-8 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-5">
+      <div className="om-card p-8 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-5">
         <Maximize2 className="w-12 h-12 text-emerald-400 mx-auto" />
         <h3 className="text-xl font-bold text-white">Kiểm tra chế độ toàn màn hình (Fullscreen API)</h3>
         <p className="text-xs text-slate-400 max-w-md mx-auto">

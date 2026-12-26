@@ -75,7 +75,7 @@ export const NumberToWordsTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+      <div className="om-card p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
         <div>
           <label className="text-xs text-slate-400 block mb-1">Nhập số hoặc số tiền:</label>
           <input
@@ -87,7 +87,7 @@ export const NumberToWordsTool: React.FC = () => {
           />
         </div>
 
-        <div className="p-5 rounded-xl bg-[#090e1a] border border-slate-800 relative">
+        <div className="om-card p-5 rounded-xl bg-[#090e1a] border border-slate-800 relative">
           <span className="text-xs text-slate-400 block mb-1">Kết quả đọc bằng chữ:</span>
           <p className="text-lg font-semibold text-emerald-300 pr-10">{words || '---'}</p>
 
@@ -116,7 +116,7 @@ export const PercentageTool: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+        <div className="om-card p-4 rounded-xl bg-slate-900 border border-slate-800">
           <label className="text-xs text-slate-400 block mb-1">Số A</label>
           <input
             type="number"
@@ -125,7 +125,7 @@ export const PercentageTool: React.FC = () => {
             className="w-full p-2.5 bg-slate-800 border border-slate-700 rounded-lg font-mono text-white"
           />
         </div>
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+        <div className="om-card p-4 rounded-xl bg-slate-900 border border-slate-800">
           <label className="text-xs text-slate-400 block mb-1">Số B</label>
           <input
             type="number"
@@ -137,15 +137,15 @@ export const PercentageTool: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="p-5 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center">
+        <div className="om-card p-5 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center">
           <span className="text-xs text-slate-400 font-semibold">{valA}% của {valB} là:</span>
           <p className="text-3xl font-black font-mono text-emerald-400 my-2">{res1}</p>
         </div>
-        <div className="p-5 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center">
+        <div className="om-card p-5 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center">
           <span className="text-xs text-slate-400 font-semibold">{valA} chiếm bao nhiêu % của {valB}:</span>
           <p className="text-3xl font-black font-mono text-cyan-400 my-2">{res2}%</p>
         </div>
-        <div className="p-5 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center">
+        <div className="om-card p-5 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center">
           <span className="text-xs text-slate-400 font-semibold">Tăng / Giảm từ {valA} lên {valB}:</span>
           <p className={`text-3xl font-black font-mono my-2 ${Number(res3) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
             {Number(res3) > 0 ? `+${res3}` : res3}%
@@ -169,19 +169,19 @@ export const WordCounterTool: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
+        <div className="om-card p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
           <span className="text-xs text-slate-400">Số từ</span>
           <p className="text-3xl font-black font-mono text-emerald-400 mt-1">{words}</p>
         </div>
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
+        <div className="om-card p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
           <span className="text-xs text-slate-400">Ký tự (có cách)</span>
           <p className="text-3xl font-black font-mono text-cyan-400 mt-1">{charsWithSpaces}</p>
         </div>
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
+        <div className="om-card p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
           <span className="text-xs text-slate-400">Ký tự (không cách)</span>
           <p className="text-3xl font-black font-mono text-white mt-1">{charsNoSpaces}</p>
         </div>
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
+        <div className="om-card p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
           <span className="text-xs text-slate-400">Thời gian đọc</span>
           <p className="text-3xl font-black font-mono text-amber-400 mt-1">~{readTime} phút</p>
         </div>
@@ -351,11 +351,11 @@ export const SlugGeneratorTool: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+        <div className="om-card p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
           <span className="text-xs text-slate-400">Văn bản không dấu:</span>
           <p className="font-mono text-sm text-emerald-400">{noAccents}</p>
         </div>
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+        <div className="om-card p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
           <span className="text-xs text-slate-400">Slug URL chuẩn SEO:</span>
           <p className="font-mono text-sm text-cyan-400">{slug}</p>
         </div>
@@ -449,7 +449,7 @@ export const UnitConverterTool: React.FC = () => {
         </button>
       </div>
 
-      <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+      <div className="om-card p-4 rounded-xl bg-slate-900 border border-slate-800">
         <label className="text-xs text-slate-400 block mb-1">Giá trị:</label>
         <input
           type="number"
@@ -516,7 +516,7 @@ export const DateCalculatorTool: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+        <div className="om-card p-4 rounded-xl bg-slate-900 border border-slate-800">
           <label className="text-xs text-slate-400 block mb-1">Ngày bắt đầu</label>
           <input
             type="date"
@@ -525,7 +525,7 @@ export const DateCalculatorTool: React.FC = () => {
             className="w-full p-2.5 bg-slate-800 border border-slate-700 rounded-lg font-mono text-white"
           />
         </div>
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+        <div className="om-card p-4 rounded-xl bg-slate-900 border border-slate-800">
           <label className="text-xs text-slate-400 block mb-1">Ngày kết thúc</label>
           <input
             type="date"
@@ -536,7 +536,7 @@ export const DateCalculatorTool: React.FC = () => {
         </div>
       </div>
 
-      <div className="p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center space-y-2">
+      <div className="om-card p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center space-y-2">
         <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Khoảng cách thời gian</span>
         <div className="text-5xl sm:text-6xl font-black font-mono text-white">
           {diffDays} <span className="text-xl text-emerald-400 font-normal">ngày</span>
@@ -599,8 +599,8 @@ export const PasswordGeneratorTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-5">
-        <div className="relative p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+      <div className="om-card p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-5">
+        <div className="om-card relative p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
           <span className="font-mono text-lg text-emerald-300 font-bold tracking-wider break-all pr-12 select-all">
             {password || 'Vui lòng chọn ít nhất 1 loại ký tự'}
           </span>
@@ -715,7 +715,7 @@ export const ColorPickerTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-6">
+      <div className="om-card p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-6">
         <div className="flex flex-col sm:flex-row items-center gap-6">
           <div
             style={{ backgroundColor: hexColor }}
@@ -818,7 +818,7 @@ export const JsonFormatterTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
+      <div className="om-card flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
         <div className="flex items-center gap-2">
           <button
             onClick={formatJson}
@@ -883,7 +883,7 @@ export const LunarCalendarTool: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800">
+      <div className="om-card flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800">
         <div className="flex items-center gap-2.5">
           <Calendar className="w-4 h-4 text-emerald-400" />
           <span className="text-xs font-semibold text-slate-200">

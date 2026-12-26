@@ -152,17 +152,17 @@ export const DoubleClickTool: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 text-center">
+        <div className="om-card p-5 rounded-xl bg-slate-900 border border-slate-800 text-center">
           <span className="text-xs text-slate-400">Tổng số lần click</span>
           <p className="text-4xl font-black font-mono text-white mt-1">{clickCount}</p>
         </div>
-        <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 text-center">
+        <div className="om-card p-5 rounded-xl bg-slate-900 border border-slate-800 text-center">
           <span className="text-xs text-slate-400">Số lần nghi vấn lỗi Double Click</span>
           <p className={`text-4xl font-black font-mono mt-1 ${doubleClickCount > 0 ? 'text-red-400' : 'text-emerald-400'}`}>
             {doubleClickCount}
           </p>
         </div>
-        <div className="p-5 rounded-xl bg-slate-900 border border-slate-800 text-center flex flex-col justify-between">
+        <div className="om-card p-5 rounded-xl bg-slate-900 border border-slate-800 text-center flex flex-col justify-between">
           <span className="text-xs text-slate-400">Ngưỡng nhấp bất thường</span>
           <div className="flex justify-center gap-1.5 mt-1">
             {[60, 80, 100].map(ms => (
@@ -257,7 +257,7 @@ export const MouseCpsTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between flex-wrap gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
+      <div className="om-card flex items-center justify-between flex-wrap gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
         <div className="flex items-center gap-2">
           <span className="text-xs text-slate-400">Thời gian test:</span>
           {[1, 5, 10].map(sec => (
@@ -332,11 +332,11 @@ export const MouseScrollTool: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-4">
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
+        <div className="om-card p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
           <span className="text-xs text-slate-400">Cuộn lên</span>
           <p className="text-3xl font-bold font-mono text-emerald-400 mt-1">{totalUp}</p>
         </div>
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
+        <div className="om-card p-4 rounded-xl bg-slate-900 border border-slate-800 text-center">
           <span className="text-xs text-slate-400">Cuộn xuống</span>
           <p className="text-3xl font-bold font-mono text-cyan-400 mt-1">{totalDown}</p>
         </div>
@@ -391,7 +391,7 @@ export const PollingRateTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center">
+      <div className="om-card p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center">
         <span className="text-xs font-semibold text-emerald-400 uppercase">Ước tính tần suất gửi tín hiệu chuột</span>
         <div className="text-6xl sm:text-8xl font-black font-mono text-white my-3">
           {hz > 0 ? hz : '--'} <span className="text-2xl font-bold text-emerald-400">Hz</span>
@@ -442,7 +442,7 @@ export const MouseMovementTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between p-4 rounded-xl bg-slate-900 border border-slate-800">
+      <div className="om-card flex items-center justify-between p-4 rounded-xl bg-slate-900 border border-slate-800">
         <span className="text-xs text-slate-300">Di chuột để vẽ quỹ đạo và quan sát độ mượt mắt đọc</span>
         <button onClick={clearCanvas} className="px-3 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-200">
           Xóa nét vẽ
@@ -515,7 +515,7 @@ export const MouseAccuracyTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between flex-wrap gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
+      <div className="om-card flex items-center justify-between flex-wrap gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
         <div className="flex items-center gap-6">
           <div>
             <span className="text-xs text-slate-400">Điểm số</span>
@@ -674,7 +674,7 @@ export const MouseDpiTool: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Calibration Config */}
-      <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="om-card p-5 rounded-2xl bg-slate-900 border border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="space-y-2">
           <label className="text-xs font-semibold text-slate-300 block">1. Khoảng cách di chuột thực tế</label>
           <div className="flex items-center gap-2">
@@ -829,7 +829,7 @@ export const MouseDpiTool: React.FC = () => {
 
       {/* History & Guide */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2 text-xs">
+        <div className="om-card p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2 text-xs">
           <div className="flex items-center gap-2 font-bold text-emerald-400">
             <Info className="w-4 h-4" />
             <span>Hướng dẫn đo DPI chuẩn xác nhất</span>
@@ -841,7 +841,7 @@ export const MouseDpiTool: React.FC = () => {
           </ul>
         </div>
 
-        <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
+        <div className="om-card p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
           <div className="flex items-center justify-between text-xs">
             <span className="font-bold text-slate-200 flex items-center gap-1.5">
               <Ruler className="w-4 h-4 text-emerald-400" />

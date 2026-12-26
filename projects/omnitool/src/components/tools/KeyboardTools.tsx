@@ -522,7 +522,7 @@ export const KeyboardTesterTool: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Controls & Status Bar */}
-      <div className="flex items-center justify-between flex-wrap gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
+      <div className="om-card flex items-center justify-between flex-wrap gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
         <div>
           <span className="text-xs text-slate-400">Phím vừa nhận diện:</span>
           <p className="text-base font-mono font-bold text-emerald-400">{lastKey}</p>
@@ -593,7 +593,7 @@ export const KeyboardTesterTool: React.FC = () => {
       </div>
 
       {/* Visual Keyboard with Numpad & Navigation Cluster */}
-      <div className="p-4 sm:p-6 rounded-2xl bg-[#080d19] border border-slate-800 shadow-2xl overflow-x-auto">
+      <div className="om-card p-4 sm:p-6 rounded-2xl bg-[#080d19] border border-slate-800 shadow-2xl overflow-x-auto">
         <div className="flex gap-4 justify-center min-w-max mx-auto">
           {/* Main Cluster */}
           {layoutMode !== 'numpad' && (
@@ -645,7 +645,7 @@ export const KeyboardTesterTool: React.FC = () => {
       </div>
 
       {/* Guide Note for Laptop users */}
-      <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-300 space-y-2">
+      <div className="om-card p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-300 space-y-2">
         <div className="flex items-center gap-2 font-bold text-emerald-400 text-sm">
           <Sparkles className="w-4 h-4" />
           <span>Hỗ trợ toàn diện phím Laptop (Dell Precision M4800, ThinkPad, Asus, HP):</span>
@@ -702,7 +702,7 @@ export const ChatterTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between flex-wrap gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
+      <div className="om-card flex items-center justify-between flex-wrap gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
         <div className="flex items-center gap-3">
           <span className="text-xs text-slate-400">Ngưỡng Chatter:</span>
           <div className="flex items-center gap-1.5">
@@ -809,7 +809,7 @@ export const RolloverTool: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center">
+        <div className="om-card p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center">
           <span className="text-xs text-slate-400 uppercase font-semibold">Số phím đang giữ đồng thời</span>
           <div className="text-6xl font-black font-mono text-emerald-400 my-2">
             {currentHeld.size}
@@ -817,7 +817,7 @@ export const RolloverTool: React.FC = () => {
           <span className="text-xs text-slate-400">Giữ nhiều phím cùng lúc bằng cả 2 bàn tay</span>
         </div>
 
-        <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center">
+        <div className="om-card p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center">
           <span className="text-xs text-slate-400 uppercase font-semibold">Kỷ lục nhận diện tối đa (NKRO)</span>
           <div className="text-6xl font-black font-mono text-white my-2">
             {maxHeld}
@@ -828,7 +828,7 @@ export const RolloverTool: React.FC = () => {
         </div>
       </div>
 
-      <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+      <div className="om-card p-4 rounded-xl bg-slate-900 border border-slate-800">
         <span className="text-xs text-slate-400 block mb-2 font-semibold">Các phím đang được giữ:</span>
         <div className="flex flex-wrap gap-2 min-h-[48px] items-center">
           {Array.from(currentHeld).length === 0 ? (
@@ -877,7 +877,7 @@ export const HoldDurationTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center">
+      <div className="om-card p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center">
         <Clock className="w-8 h-8 text-emerald-400 mx-auto mb-2" />
         <h3 className="text-lg font-bold text-white">Đo thời gian nhấn giữ phím</h3>
         <p className="text-xs text-slate-400 mt-1">
@@ -927,14 +927,14 @@ export const KeyboardEventsTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between p-4 rounded-xl bg-slate-900 border border-slate-800">
+      <div className="om-card flex items-center justify-between p-4 rounded-xl bg-slate-900 border border-slate-800">
         <span className="text-xs text-slate-400">Nhật ký sự kiện bàn phím thời gian thực (keydown / keyup)</span>
         <button onClick={() => setEvents([])} className="px-3 py-1 rounded bg-slate-800 text-xs text-slate-300">
           Xóa bảng
         </button>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-[#090e1a]">
+      <div className="om-card overflow-x-auto rounded-2xl border border-slate-800 bg-[#090e1a]">
         <table className="w-full text-left font-mono text-xs">
           <thead className="bg-slate-900/90 text-slate-400 border-b border-slate-800">
             <tr>

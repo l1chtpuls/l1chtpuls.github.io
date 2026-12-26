@@ -574,7 +574,7 @@ export const DeviceInfoTool: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="p-4 rounded-xl bg-[#090e1a] border border-slate-800 text-center">
+          <div className="om-card p-4 rounded-xl bg-[#090e1a] border border-slate-800 text-center">
             <span className="text-[11px] text-slate-400 block">Trạng thái mạng</span>
             <p className="font-mono font-bold text-emerald-400 text-base mt-1">
               {network.online ? '● Trực tuyến (Online)' : '○ Mất kết nối'}
@@ -582,7 +582,7 @@ export const DeviceInfoTool: React.FC = () => {
             <span className="text-[10px] text-slate-500">Internet Ready</span>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#090e1a] border border-slate-800 text-center">
+          <div className="om-card p-4 rounded-xl bg-[#090e1a] border border-slate-800 text-center">
             <span className="text-[11px] text-slate-400 block">Kiểu kết nối</span>
             <p className="font-mono font-bold text-white text-base mt-1 truncate">
               {netClass.title.split('(')[0].trim()}
@@ -590,7 +590,7 @@ export const DeviceInfoTool: React.FC = () => {
             <span className="text-[10px] text-slate-500">{isIOS ? 'Bảo mật bởi iOS' : `Network: ${network.rawType || 'Auto'}`}</span>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#090e1a] border border-slate-800 text-center">
+          <div className="om-card p-4 rounded-xl bg-[#090e1a] border border-slate-800 text-center">
             <span className="text-[11px] text-slate-400 block">Băng thông ước tính</span>
             <p className="font-mono font-bold text-cyan-400 text-base mt-1">
               {network.downlink ? `~${network.downlink} Mbps` : 'Tốc độ cao'}
@@ -598,7 +598,7 @@ export const DeviceInfoTool: React.FC = () => {
             <span className="text-[10px] text-slate-500">{network.saveData ? 'Bật tiết kiệm dữ liệu' : 'Băng thông rộng'}</span>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#090e1a] border border-slate-800 text-center">
+          <div className="om-card p-4 rounded-xl bg-[#090e1a] border border-slate-800 text-center">
             <span className="text-[11px] text-slate-400 block">Độ trễ Ping (RTT)</span>
             <p className="font-mono font-bold text-emerald-400 text-base mt-1">
               {realPing !== null ? `${realPing} ms (Thực tế)` : network.rtt ? `${network.rtt} ms (Ước tính)` : '< 20 ms'}
@@ -616,19 +616,19 @@ export const DeviceInfoTool: React.FC = () => {
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="p-4 rounded-xl bg-[#090e1a] border border-slate-800">
+          <div className="om-card p-4 rounded-xl bg-[#090e1a] border border-slate-800">
             <span className="text-xs text-slate-400 block mb-1">Múi giờ hệ thống:</span>
             <p className="font-mono font-bold text-white text-sm">{timezone}</p>
             <span className="text-xs text-emerald-400 font-mono mt-0.5 block">{utcString}</span>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#090e1a] border border-slate-800">
+          <div className="om-card p-4 rounded-xl bg-[#090e1a] border border-slate-800">
             <span className="text-xs text-slate-400 block mb-1">Ngôn ngữ ưu tiên:</span>
             <p className="font-mono font-bold text-white text-sm">{navigator.language.toUpperCase()}</p>
             <span className="text-[11px] text-slate-400 font-mono truncate block mt-0.5">{languages}</span>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#090e1a] border border-slate-800">
+          <div className="om-card p-4 rounded-xl bg-[#090e1a] border border-slate-800">
             <span className="text-xs text-slate-400 block mb-1">Tính năng trình duyệt:</span>
             <div className="text-xs text-slate-300 space-y-1">
               <p>Cookie bật: <b className="text-emerald-400">{navigator.cookieEnabled ? 'Có' : 'Không'}</b></p>
@@ -1022,7 +1022,7 @@ export const PointerCapabilitiesTool: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800">
+        <div className="om-card p-5 rounded-2xl bg-slate-900 border border-slate-800">
           <span className="text-xs text-slate-400 block mb-1">Loại con trỏ (Pointer Precision)</span>
           <p className="text-xl font-bold text-white">
             {isFinePointer ? 'Con trỏ chính xác (Chuột / Trackpad / Stylus)' : 'Con trỏ thô (Ngón tay chạm)'}
@@ -1030,7 +1030,7 @@ export const PointerCapabilitiesTool: React.FC = () => {
           <span className="text-xs text-emerald-400 font-mono mt-1 block">media query (pointer: fine)</span>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800">
+        <div className="om-card p-5 rounded-2xl bg-slate-900 border border-slate-800">
           <span className="text-xs text-slate-400 block mb-1">Khả năng rê chuột (Hover)</span>
           <p className="text-xl font-bold text-white">
             {hasHover ? 'Hỗ trợ Hover (Di chuột không cần bấm)' : 'Không hỗ trợ Hover'}
@@ -1038,14 +1038,14 @@ export const PointerCapabilitiesTool: React.FC = () => {
           <span className="text-xs text-emerald-400 font-mono mt-1 block">media query (hover: hover)</span>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800">
+        <div className="om-card p-5 rounded-2xl bg-slate-900 border border-slate-800">
           <span className="text-xs text-slate-400 block mb-1">Hỗ trợ màn hình cảm ứng</span>
           <p className="text-xl font-bold text-white">
             {hasTouch ? 'Có cảm ứng' : 'Không có cảm ứng'}
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800">
+        <div className="om-card p-5 rounded-2xl bg-slate-900 border border-slate-800">
           <span className="text-xs text-slate-400 block mb-1">Số điểm chạm tối đa</span>
           <p className="text-xl font-bold font-mono text-emerald-400">
             {maxTouchPoints} điểm (Touch Points)

@@ -146,24 +146,24 @@ export const ToolPage: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Breadcrumb & Title */}
-      <div className="space-y-4">
+      <div className="om-hero p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-[#0c1322] via-[#090e1a] to-[#070b14] border border-slate-800 space-y-4">
         <div className="flex items-center gap-2 text-xs text-slate-400">
           <Link to="/" className="hover:text-emerald-400 transition-colors">Trang chủ</Link>
           <span>/</span>
           <Link to={`/${category.id}`} className="hover:text-emerald-400 transition-colors">{category.name}</Link>
           <span>/</span>
-          <span className="text-slate-200">{tool.title}</span>
+          <span className="text-slate-200 font-medium">{tool.title}</span>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 flex items-center justify-center shrink-0 shadow-inner">
               <DynamicIcon name={tool.icon} size={24} />
             </div>
             <div>
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">{tool.title}</h1>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700/60">
+                <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                   {tool.badge}
                 </span>
               </div>
@@ -174,7 +174,7 @@ export const ToolPage: React.FC = () => {
           <div className="flex items-center gap-2 shrink-0">
             <Link
               to={`/${category.id}`}
-              className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-medium text-slate-300 border border-slate-800 flex items-center gap-1.5 transition-colors"
+              className="px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-xs font-medium text-slate-300 border border-slate-700/80 flex items-center gap-1.5 transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>{category.name}</span>
@@ -201,7 +201,7 @@ export const ToolPage: React.FC = () => {
       </div>
 
       {/* Main Tool Area */}
-      <div className="min-h-[350px]">
+      <div className="om-tool-workspace min-h-[350px] p-4 sm:p-6 rounded-3xl bg-slate-900/40 border border-slate-800/80">
         {renderToolComponent()}
       </div>
 

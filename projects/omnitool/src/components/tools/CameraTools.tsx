@@ -166,7 +166,7 @@ export const CameraPreviewTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between flex-wrap gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
+      <div className="om-card flex items-center justify-between flex-wrap gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
         <div className="flex items-center gap-3 flex-wrap">
           {devices.length > 0 && (
             <select
@@ -383,7 +383,7 @@ export const CameraResolutionTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center space-y-5">
+      <div className="om-card p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center space-y-5">
         <Video className="w-12 h-12 text-emerald-400 mx-auto" />
         <h3 className="text-xl font-bold text-white">Kiểm tra độ phân giải Camera tối đa</h3>
 

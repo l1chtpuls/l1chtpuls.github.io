@@ -35,7 +35,7 @@ export const RefreshRateTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-[#0e1628] border border-slate-800 text-center">
+      <div className="om-card p-8 rounded-2xl bg-gradient-to-b from-slate-900 to-[#0e1628] border border-slate-800 text-center">
         <span className="text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">Tần số quét ước tính</span>
         <div className="my-4 flex items-baseline justify-center gap-2">
           <span className="text-6xl sm:text-8xl font-black font-mono tracking-tight text-white">
@@ -62,7 +62,7 @@ export const RefreshRateTool: React.FC = () => {
         </div>
       </div>
 
-      <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-400 space-y-2">
+      <div className="om-card p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-400 space-y-2">
         <div className="flex items-center gap-2 text-slate-200 font-semibold">
           <Info className="w-4 h-4 text-emerald-400" />
           <span>Lưu ý về tần số quét trình duyệt:</span>
@@ -149,7 +149,7 @@ export const GhostingTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between flex-wrap gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
+      <div className="om-card flex items-center justify-between flex-wrap gap-4 p-4 rounded-xl bg-slate-900 border border-slate-800">
         <span className="text-sm font-semibold text-slate-200">Tốc độ di chuyển:</span>
         <div className="flex items-center gap-2">
           {[480, 960, 1440, 1920].map(s => (
@@ -209,7 +209,7 @@ export const ResolutionTool: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 text-center">
+        <div className="om-card p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 text-center">
           <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">Độ phân giải hiển thị (Logical)</span>
           <div className="text-4xl sm:text-5xl font-mono font-bold text-white my-3">
             {info.width} × {info.height}
@@ -217,7 +217,7 @@ export const ResolutionTool: React.FC = () => {
           <span className="text-xs text-slate-400">Kích thước CSS pixel thực tế mà trình duyệt nhận</span>
         </div>
 
-        <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 text-center">
+        <div className="om-card p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 text-center">
           <span className="text-xs font-semibold uppercase tracking-wider text-cyan-400">Độ phân giải vật lý (Physical)</span>
           <div className="text-4xl sm:text-5xl font-mono font-bold text-white my-3">
             {physicalWidth} × {physicalHeight}
@@ -226,7 +226,7 @@ export const ResolutionTool: React.FC = () => {
         </div>
       </div>
 
-      <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+      <div className="om-card p-5 rounded-2xl bg-slate-900/60 border border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
         <div>
           <span className="text-xs text-slate-400">Vùng khả dụng</span>
           <p className="text-lg font-bold font-mono text-slate-200 mt-1">{info.availWidth} × {info.availHeight}</p>
@@ -276,7 +276,7 @@ export const ViewportTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="p-8 rounded-2xl bg-slate-900 border border-slate-800 text-center">
+      <div className="om-card p-8 rounded-2xl bg-slate-900 border border-slate-800 text-center">
         <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Kích thước Viewport Hiện Tại</span>
         <div className="text-5xl sm:text-7xl font-bold font-mono text-white my-4">
           {viewport.w} × {viewport.h} <span className="text-xl text-slate-400 font-normal">px</span>
@@ -287,15 +287,15 @@ export const ViewportTool: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-center">
+        <div className="om-card p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-center">
           <span className="text-xs text-slate-400">Kích thước cửa sổ ngoài</span>
           <p className="text-xl font-bold font-mono text-slate-200 mt-1">{viewport.outerW} × {viewport.outerH} px</p>
         </div>
-        <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-center">
+        <div className="om-card p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-center">
           <span className="text-xs text-slate-400">Device Pixel Ratio</span>
           <p className="text-xl font-bold font-mono text-emerald-400 mt-1">{viewport.dpr}</p>
         </div>
-        <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-center">
+        <div className="om-card p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-center">
           <span className="text-xs text-slate-400">Điểm ảnh vật lý khung nhìn</span>
           <p className="text-xl font-bold font-mono text-slate-200 mt-1">
             {Math.round(viewport.w * viewport.dpr)} × {Math.round(viewport.h * viewport.dpr)} px
@@ -328,7 +328,7 @@ export const AspectRatioTool: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="space-y-4 p-5 rounded-2xl bg-slate-900 border border-slate-800">
+        <div className="om-card space-y-4 p-5 rounded-2xl bg-slate-900 border border-slate-800">
           <span className="text-sm font-semibold text-slate-200">Nhập kích thước</span>
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -367,7 +367,7 @@ export const AspectRatioTool: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 flex flex-col items-center justify-center text-center">
+        <div className="om-card p-5 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 flex flex-col items-center justify-center text-center">
           <span className="text-xs font-semibold text-emerald-400 uppercase">Tỷ lệ rút gọn</span>
           <div className="text-4xl sm:text-5xl font-extrabold font-mono text-white my-3">
             {ratioW} : {ratioH}
@@ -392,7 +392,7 @@ export const PpiTool: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+        <div className="om-card p-4 rounded-xl bg-slate-900 border border-slate-800">
           <label className="text-xs text-slate-400 block mb-1">Chiều ngang (px)</label>
           <input
             type="number"
@@ -401,7 +401,7 @@ export const PpiTool: React.FC = () => {
             className="w-full p-2.5 bg-slate-800 border border-slate-700 rounded-lg font-mono text-white"
           />
         </div>
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+        <div className="om-card p-4 rounded-xl bg-slate-900 border border-slate-800">
           <label className="text-xs text-slate-400 block mb-1">Chiều dọc (px)</label>
           <input
             type="number"
@@ -410,7 +410,7 @@ export const PpiTool: React.FC = () => {
             className="w-full p-2.5 bg-slate-800 border border-slate-700 rounded-lg font-mono text-white"
           />
         </div>
-        <div className="p-4 rounded-xl bg-slate-900 border border-slate-800">
+        <div className="om-card p-4 rounded-xl bg-slate-900 border border-slate-800">
           <label className="text-xs text-slate-400 block mb-1">Kích thước đường chéo (Inch)</label>
           <input
             type="number"
@@ -422,7 +422,7 @@ export const PpiTool: React.FC = () => {
         </div>
       </div>
 
-      <div className="p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center">
+      <div className="om-card p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center">
         <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Mật độ điểm ảnh</span>
         <div className="text-6xl sm:text-7xl font-black font-mono text-white my-3">
           {ppi} <span className="text-2xl font-bold text-emerald-400">PPI</span>
@@ -790,7 +790,7 @@ export const StuckPixelTool: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Top Mode Switcher & Controls */}
-      <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      <div className="om-card p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
           <button
             onClick={() => {
@@ -833,7 +833,7 @@ export const StuckPixelTool: React.FC = () => {
 
       {/* Mode Specific Sub-Controls */}
       {activeTab === 'detect' ? (
-        <div className="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="om-card p-4 rounded-2xl bg-slate-900/70 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-xs text-slate-400 mr-1">Nền tương phản:</span>
             {STUCK_BG_COLORS.map((c, idx) => (
@@ -863,7 +863,7 @@ export const StuckPixelTool: React.FC = () => {
           )}
         </div>
       ) : (
-        <div className="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="om-card p-4 rounded-2xl bg-slate-900/70 border border-slate-800 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
           {/* Algorithm */}
           <div className="space-y-1.5">
             <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Chế độ phát</label>
@@ -1060,7 +1060,7 @@ export const StuckPixelTool: React.FC = () => {
 
       {/* Safety & Instructions */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-        <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-300 space-y-1.5">
+        <div className="om-card p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-300 space-y-1.5">
           <div className="flex items-center gap-2 font-bold text-emerald-400">
             <Info className="w-4 h-4" />
             <span>Cách sử dụng hiệu quả</span>
@@ -1276,7 +1276,7 @@ export const ColorGradientTool: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Controls Box (theo style trang a.ap.vn) */}
-      <div className="p-5 rounded-2xl bg-[#090e1a] border border-slate-800 space-y-4">
+      <div className="om-card p-5 rounded-2xl bg-[#090e1a] border border-slate-800 space-y-4">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-3">
           {/* Select field with label */}
           <div className="flex-1 max-w-xl">
@@ -1362,14 +1362,14 @@ export const ColorGradientTool: React.FC = () => {
 
       {/* Info Sections */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-2">
+        <div className="om-card p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-2">
           <h3 className="text-sm font-bold text-slate-200">Cách sử dụng &amp; Phương pháp</h3>
           <p className="text-xs text-slate-400 leading-relaxed">
             Chuyển giữa RGB gradient, thang xám và các dải màu; xem ở chế độ toàn màn hình để quan sát chuyển màu liên tục, thang xám 16 mức và phát hiện các dải sọc phân cách (Color Banding).
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-2">
+        <div className="om-card p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-2">
           <h3 className="text-sm font-bold text-slate-200">Giới hạn &amp; độ chính xác</h3>
           <p className="text-xs text-slate-400 leading-relaxed">
             Không thay thế thiết bị cân màu chuyên dụng. Trình duyệt, profile quản lý màu hệ thống và độ sâu bit của card màn hình có thể ảnh hưởng trực tiếp đến kết quả hiển thị.
@@ -1404,7 +1404,7 @@ export const TouchTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between p-4 rounded-xl bg-slate-900 border border-slate-800">
+      <div className="om-card flex items-center justify-between p-4 rounded-xl bg-slate-900 border border-slate-800">
         <span className="text-sm font-semibold text-slate-200">
           Điểm chạm đang nhận: <span className="text-emerald-400 font-mono font-bold text-base">{touchPoints.length}</span>
         </span>

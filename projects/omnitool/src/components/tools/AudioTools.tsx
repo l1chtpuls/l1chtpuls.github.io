@@ -67,7 +67,7 @@ export const MicrophoneTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0d1629] border border-slate-800 text-center space-y-5">
+      <div className="om-card p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0d1629] border border-slate-800 text-center space-y-5">
         <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
           <Mic className={`w-8 h-8 ${isRecording ? 'animate-pulse text-emerald-400' : 'text-slate-400'}`} />
         </div>
@@ -184,7 +184,7 @@ export const SpectrumTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between p-4 rounded-xl bg-slate-900 border border-slate-800">
+      <div className="om-card flex items-center justify-between p-4 rounded-xl bg-slate-900 border border-slate-800">
         <span className="text-xs text-slate-300">Biểu đồ phổ tần số âm thanh thời gian thực (FFT)</span>
         <button
           onClick={isActive ? stopSpectrum : startSpectrum}
@@ -234,7 +234,7 @@ export const SpeakerTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center space-y-5">
+      <div className="om-card p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center space-y-5">
         <Volume2 className={`w-12 h-12 text-emerald-400 mx-auto ${isPlaying ? 'animate-bounce' : ''}`} />
         <h3 className="text-xl font-bold text-white">Kiểm tra loa & tai nghe</h3>
         <p className="text-xs text-slate-400 max-w-md mx-auto">
@@ -299,7 +299,7 @@ export const StereoTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center space-y-6">
+      <div className="om-card p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center space-y-6">
         <Headphones className="w-12 h-12 text-emerald-400 mx-auto" />
         <div>
           <h3 className="text-xl font-bold text-white">Kiểm tra kênh Stereo (Trái / Phải)</h3>
@@ -391,7 +391,7 @@ export const FrequencyGeneratorTool: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center space-y-6">
+      <div className="om-card p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-[#0e1628] border border-slate-800 text-center space-y-6">
         <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Bộ tạo tần số âm thanh</span>
         <div className="text-6xl sm:text-7xl font-black font-mono text-white">
           {freq} <span className="text-2xl text-emerald-400 font-normal">Hz</span>
