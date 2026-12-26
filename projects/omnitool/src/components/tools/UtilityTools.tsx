@@ -201,45 +201,115 @@ export const WordCounterTool: React.FC = () => {
 // 4. CASE CONVERTER
 export const CaseConverterTool: React.FC = () => {
   const [text, setText] = useState('Công cụ kiểm tra thiết bị Omni Tool');
+  const [activeMode, setActiveMode] = useState<string>('');
+  const [copied, setCopied] = useState(false);
 
-  const toUpper = () => setText(text.toUpperCase());
-  const toLower = () => setText(text.toLowerCase());
-  const toTitle = () => {
-    setText(text.replace(/\w\S*/g, txt => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase()));
+  const wordCount = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+
+  const applyMode = (id: string, next: string) => {
+    setText(next);
+    setActiveMode(id);
   };
-  const toKebab = () => {
-    setText(text.trim().toLowerCase().replace(/\s+/g, '-'));
+
+  const toTitleVi = (str: string) =>
+    str
+      .toLowerCase()
+      .split(/(\s+)/)
+      .map(part => (part.trim() ? part.charAt(0).toUpperCase() + part.slice(1) : part))
+      .join('');
+
+  const toSentence = (str: string) => {
+    const lower = str.trim().toLowerCase();
+    return lower ? lower.charAt(0).toUpperCase() + lower.slice(1) : '';
   };
-  const toSnake = () => {
-    setText(text.trim().toLowerCase().replace(/\s+/g, '_'));
+
+  const toCamel = (str: string) => {
+    const words = str
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/Đ/g, 'D')
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
+    return words
+      .map((w, i) => (i === 0 ? w : w.charAt(0).toUpperCase() + w.slice(1)))
+      .join('');
+  };
+
+  const modes = [
+    { id: 'upper', label: 'CHỮ HOA', sub: 'UPPER', fn: () => applyMode('upper', text.toUpperCase()) },
+    { id: 'lower', label: 'chữ thường', sub: 'lower', fn: () => applyMode('lower', text.toLowerCase()) },
+    { id: 'title', label: 'Viết Hoa Đầu Từ', sub: 'Title Case', fn: () => applyMode('title', toTitleVi(text)) },
+    { id: 'sentence', label: 'Chữ đầu câu', sub: 'Sentence', fn: () => applyMode('sentence', toSentence(text)) },
+    { id: 'camel', label: 'camelCase', sub: 'biến JS/TS', fn: () => applyMode('camel', toCamel(text)) },
+    { id: 'kebab', label: 'kebab-case', sub: 'URL / CSS', fn: () => applyMode('kebab', text.trim().toLowerCase().replace(/\s+/g, '-')) },
+    { id: 'snake', label: 'snake_case', sub: 'Python / SQL', fn: () => applyMode('snake', text.trim().toLowerCase().replace(/\s+/g, '_')) }
+  ];
+
+  const handleCopy = () => {
+    if (!navigator.clipboard || !text) return;
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    }).catch(() => {});
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap gap-2">
-        <button onClick={toUpper} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-mono">
-          CHỮ HOA (UPPER)
-        </button>
-        <button onClick={toLower} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-mono">
-          chữ thường (lower)
-        </button>
-        <button onClick={toTitle} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-mono">
-          Title Case
-        </button>
-        <button onClick={toKebab} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-mono">
-          kebab-case
-        </button>
-        <button onClick={toSnake} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-mono">
-          snake_case
-        </button>
-      </div>
+    <div className="space-y-5">
+      <div className="om-card p-5 rounded-2xl bg-[#090e1a] border border-slate-800 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-3 text-xs text-slate-400">
+            <span><b className="font-mono text-emerald-400">{wordCount}</b> từ</span>
+            <span>·</span>
+            <span><b className="font-mono text-cyan-400">{text.length}</b> ký tự</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-colors"
+            >
+              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copied ? 'Đã sao chép!' : 'Sao chép'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => applyMode('', '')}
+              className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-300 transition-colors"
+            >
+              Xóa
+            </button>
+          </div>
+        </div>
 
-      <textarea
-        value={text}
-        onChange={e => setText(e.target.value)}
-        rows={6}
-        className="w-full p-4 bg-slate-900 border border-slate-800 rounded-2xl text-slate-200 text-sm focus:outline-none focus:border-emerald-500 font-mono"
-      />
+        <textarea
+          value={text}
+          onChange={e => setText(e.target.value)}
+          rows={6}
+          placeholder="Nhập hoặc dán văn bản cần chuyển đổi..."
+          className="w-full p-4 bg-slate-900 border border-slate-800 rounded-xl text-slate-100 text-sm focus:outline-none focus:border-emerald-500 font-mono leading-relaxed"
+        />
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+          {modes.map(m => (
+            <button
+              key={m.id}
+              type="button"
+              onClick={m.fn}
+              className={`p-3 rounded-xl border text-left transition-all ${
+                activeMode === m.id
+                  ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300'
+                  : 'bg-slate-800/70 hover:bg-slate-800 border-slate-700/60 hover:border-emerald-500/40 text-slate-200'
+              }`}
+            >
+              <span className="block text-xs font-bold font-mono">{m.label}</span>
+              <span className="block text-[10px] text-slate-400 mt-0.5">{m.sub}</span>
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 };
