@@ -307,7 +307,8 @@ export const TextCleanerTool: React.FC = () => {
   };
 
   const removeHtml = () => {
-    setText(text.replace(/<[^>]*>?/gm, ''));
+    const doc = new DOMParser().parseFromString(text, 'text/html');
+    setText(doc.body.textContent ?? '');
   };
 
   return (

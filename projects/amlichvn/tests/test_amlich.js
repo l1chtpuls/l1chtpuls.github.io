@@ -87,8 +87,19 @@ const days2 = runCoreSuite(AmLichMin, 'jquery.amlich.min.js');
 
 // 6. Verify inline JS syntax in index.html
 const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
-const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
-assert.ok(scriptMatch && scriptMatch[1], 'index.html inline script found');
-new Function(scriptMatch[1]);
+const OPEN_TAG = '<script>';
+const CLOSE_TAG = '</script>';
+let cursor = 0;
+let scriptCount = 0;
+while ((cursor = html.indexOf(OPEN_TAG, cursor)) !== -1) {
+  const start = cursor + OPEN_TAG.length;
+  const end = html.indexOf(CLOSE_TAG, start);
+  assert.ok(end !== -1, 'Closing script tag found');
+  const code = html.slice(start, end);
+  new Function(code);
+  scriptCount += 1;
+  cursor = end + CLOSE_TAG.length;
+}
+assert.ok(scriptCount > 0, 'At least one inline script found in index.html');
 
-console.log(`ALL TESTS PASSED! Verified ${days1} days (src) + ${days2} days (min) + index.html syntax.`);
+console.log(`ALL TESTS PASSED! Verified ${days1} days (src) + ${days2} days (min) + ${scriptCount} inline script(s).`);

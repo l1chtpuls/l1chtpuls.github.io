@@ -777,51 +777,73 @@
           myListEl.className = 'al-holidays-list';
           var todayJd = AmLich.jdFromDate(today.day, today.month, today.year);
           var todayLunar = AmLich.getLunarDate(today.day, today.month, today.year, TZ);
-          var myHtml = '';
+          myListEl.textContent = '';
+          var myFrag = document.createDocumentFragment();
           for (var i = 0; i < notesCache.length; i++) {
-            var n = notesCache[i];
-            var targetSolar;
-            if (n.mode === 'lunar') {
-              var ly = n.repeatYearly ? todayLunar.year : n.year;
-              targetSolar = AmLich.getSolarDate(n.day, n.month, ly, n.leap ? 1 : 0, TZ);
-              if (n.repeatYearly && targetSolar[0] && AmLich.jdFromDate(targetSolar[0], targetSolar[1], targetSolar[2]) < todayJd) {
-                targetSolar = AmLich.getSolarDate(n.day, n.month, ly + 1, n.leap ? 1 : 0, TZ);
+            (function (n) {
+              var targetSolar;
+              if (n.mode === 'lunar') {
+                var ly = n.repeatYearly ? todayLunar.year : n.year;
+                targetSolar = AmLich.getSolarDate(n.day, n.month, ly, n.leap ? 1 : 0, TZ);
+                if (n.repeatYearly && targetSolar[0] && AmLich.jdFromDate(targetSolar[0], targetSolar[1], targetSolar[2]) < todayJd) {
+                  targetSolar = AmLich.getSolarDate(n.day, n.month, ly + 1, n.leap ? 1 : 0, TZ);
+                }
+              } else {
+                var sy = n.repeatYearly ? today.year : n.year;
+                if (n.repeatYearly && AmLich.jdFromDate(n.day, n.month, sy) < todayJd) sy += 1;
+                targetSolar = [n.day, n.month, sy];
               }
-            } else {
-              var sy = n.repeatYearly ? today.year : n.year;
-              if (n.repeatYearly && AmLich.jdFromDate(n.day, n.month, sy) < todayJd) sy += 1;
-              targetSolar = [n.day, n.month, sy];
-            }
-            var dateDesc = n.day + '/' + n.month + (n.repeatYearly ? '' : '/' + n.year) + (n.mode === 'lunar' ? (n.leap ? 'N ÂL' : ' ÂL') : ' DL') +
-              (n.repeatYearly ? ' (Hằng năm)' : '');
-            var daysLeft = targetSolar[0] ? (AmLich.jdFromDate(targetSolar[0], targetSolar[1], targetSolar[2]) - todayJd) : null;
-            var badge = daysLeft === 0 ? 'Hôm nay' : (daysLeft !== null && daysLeft > 0 ? 'Còn ' + daysLeft + ' ngày' : (daysLeft !== null ? 'Đã qua' : ''));
+              var dateDesc = n.day + '/' + n.month + (n.repeatYearly ? '' : '/' + n.year) + (n.mode === 'lunar' ? (n.leap ? 'N ÂL' : ' ÂL') : ' DL') +
+                (n.repeatYearly ? ' (Hằng năm)' : '');
+              var daysLeft = targetSolar[0] ? (AmLich.jdFromDate(targetSolar[0], targetSolar[1], targetSolar[2]) - todayJd) : null;
+              var badge = daysLeft === 0 ? 'Hôm nay' : (daysLeft !== null && daysLeft > 0 ? 'Còn ' + daysLeft + ' ngày' : (daysLeft !== null ? 'Đã qua' : ''));
 
-            myHtml += '<div class="al-holiday-item" data-s="' + targetSolar.join(',') + '">';
-            myHtml += '  <div><div class="al-holiday-name">' + esc(n.title) + '</div><div class="al-holiday-dates">' + esc(dateDesc) + '</div></div>';
-            myHtml += '  <div style="display:flex;align-items:center;gap:6px">';
-            if (badge) myHtml += '<span class="al-countdown">' + badge + '</span>';
-            myHtml += '    <button type="button" class="al-note-del" data-del-list-note="' + esc(n.id) + '" aria-label="Xóa">&times;</button>';
-            myHtml += '  </div>';
-            myHtml += '</div>';
-          }
-          myListEl.innerHTML = myHtml;
-          myListEl.querySelectorAll('[data-del-list-note]').forEach(function (btn) {
-            btn.addEventListener('click', function (e) {
-              e.stopPropagation();
-              deleteNote(btn.getAttribute('data-del-list-note'));
-            });
-          });
-          myListEl.querySelectorAll('.al-holiday-item').forEach(function (card) {
-            card.addEventListener('click', function () {
-              var p = card.getAttribute('data-s').split(',');
-              var d = parseInt(p[0], 10), m = parseInt(p[1], 10), y = parseInt(p[2], 10);
-              if (d && m) {
-                selectDate(d, m, y);
-                switchTab('month');
+              var itemEl = document.createElement('div');
+              itemEl.className = 'al-holiday-item';
+
+              var infoWrap = document.createElement('div');
+              var nameEl = document.createElement('div');
+              nameEl.className = 'al-holiday-name';
+              nameEl.textContent = String(n.title || '');
+              var datesEl = document.createElement('div');
+              datesEl.className = 'al-holiday-dates';
+              datesEl.textContent = dateDesc;
+              infoWrap.appendChild(nameEl);
+              infoWrap.appendChild(datesEl);
+
+              var rightWrap = document.createElement('div');
+              rightWrap.style.display = 'flex';
+              rightWrap.style.alignItems = 'center';
+              rightWrap.style.gap = '6px';
+              if (badge) {
+                var badgeEl = document.createElement('span');
+                badgeEl.className = 'al-countdown';
+                badgeEl.textContent = badge;
+                rightWrap.appendChild(badgeEl);
               }
-            });
-          });
+              var delBtn = document.createElement('button');
+              delBtn.type = 'button';
+              delBtn.className = 'al-note-del';
+              delBtn.setAttribute('aria-label', 'Xóa');
+              delBtn.textContent = '\u00d7';
+              delBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                deleteNote(n.id);
+              });
+              rightWrap.appendChild(delBtn);
+
+              itemEl.appendChild(infoWrap);
+              itemEl.appendChild(rightWrap);
+              itemEl.addEventListener('click', function () {
+                if (targetSolar[0] && targetSolar[1]) {
+                  selectDate(targetSolar[0], targetSolar[1], targetSolar[2]);
+                  switchTab('month');
+                }
+              });
+              myFrag.appendChild(itemEl);
+            })(notesCache[i]);
+          }
+          myListEl.appendChild(myFrag);
         } else {
           myListEl.className = 'al-empty-notes';
           myListEl.textContent = 'Chưa có nhắc việc cá nhân nào. Bạn có thể thêm trực tiếp ở tờ lịch ngày hoặc bấm "Nhập JSON" để khôi phục từ bản sao lưu.';
